@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>erik-dev</title>
+<meta name="description" content="A live globe where every country is written in its own word for hello, in under 14 kB.">
+<meta name="theme-color" content="#282a36">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23282a36'/><path d='M15 10H8L6 22h7M7 16h6M19 9l-2 14M27 9l-8 7 6 7' fill='none' stroke='%23bd93f9' stroke-width='3'/></svg>">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face { font-family: K; src: url(data:font/woff2;base64,%FONT%) }
+* { margin: 0 }
+body {
+  height: 100vh; height: 100dvh; overflow: hidden;
+  background: #282a36; color: #f8f8f2;
+  font: 1.05rem/1.5 system-ui, sans-serif;
+}
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab }
+canvas:active { cursor: grabbing }
+canvas:focus-visible { outline: 3px solid #f1fa8c; outline-offset: -6px }
+main {
+  position: fixed; left: 5vw; bottom: 5vh; width: 34vw;
+  pointer-events: none;
+}
+h1 {
+  font: italic 800 min(11rem, 12vw, 20vh)/1.1 K, system-ui, sans-serif;
+  color: #bd93f9; width: min-content; padding-block: .1em;
+}
+h1.w { white-space: nowrap }
+#s { min-height: 3em; text-wrap: balance }
+button {
+  pointer-events: auto; margin: 1rem 0 0; padding: .5em 1.1em; border: 0; border-radius: 2em;
+  background: #ff79c6; color: #282a36; font: 600 1em system-ui, sans-serif; cursor: pointer;
+}
+button:focus-visible { outline: 3px solid #f1fa8c; outline-offset: 3px }
+small { display: block; margin-top: 2rem; max-width: 24rem; font-size: .9rem; color: #b6bbd4 }
+@media (max-aspect-ratio: 1) {
+  main { width: 90vw; bottom: 3vh }
+  h1 { font-size: min(6rem, 13vh) }
+  small { margin-top: 1rem }
+}
+/* Sideways phones: the headline needs the room */
+@media (max-height: 24rem) { small { display: none } }
+</style>
+<canvas tabindex="0" role="application" aria-label="Globe. Turn it with the arrow keys."></canvas>
+<main>
+  <div aria-live="polite">
+    <h1>hello world</h1>
+    <p id="s">Every country, written in its own hello.</p>
+  </div>
+  <button hidden>Hear it</button>
+  <small>Drag the globe or point at a country. Map, type and code arrive together in <span id="b">under 14,000</span> bytes.</small>
+</main>
+<script type="module">
+const $ = q => document.querySelector(q)
+const { sin, cos, asin, atan2, floor, min, max, hypot, PI } = Math
+const canvas = $('canvas'), title = $('h1'), button = $('button')
+const gl = canvas.getContext('webgl2', { antialias: false })
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches
+const W = 720, H = 360
+
+const bytes = performance.getEntriesByType('navigation')[0]?.encodedBodySize
+if (bytes) $('#b').textContent = bytes.toLocaleString('en')
+
+// Countries, numbered from 1 in the order they appear
+const lands = [0]
+for (const [, hello, lang, codes] of `%HELLOS%`.matchAll(/([^|]+) ([^ |]+) ([A-Z]+)/g))
+  for (const code of codes.match(/../g)) lands.push({ hello, lang, code, area: 0, runs: [], top: H, left: W, right: 0 })
+
+// Unpack the half-degree map: an adaptive arithmetic decoder, twin of map.mjs
+const map = new Uint8Array(W * H).fill(lands.length - 1)
+{
+  const data = atob('%MAP%'), model = {}
+  let lo = 0, hi = 2 ** 32 - 1, code = 0, p = 0
+  const next = () => code = (code << 8 | data.charCodeAt(p++)) >>> 0
+  next(next(next(next())))
+  const bit = ctx => {
+    const m = model[ctx] ??= [.4, .4]
+    const mid = lo + floor((hi - lo) * m[1] / (m[0] + m[1])), b = +(code <= mid)
+    b ? hi = mid : lo = mid + 1
+    m[b]++
+    while (!((lo ^ hi) >>> 24)) { lo = lo << 8 >>> 0; hi = (hi << 8 | 255) >>> 0; next() }
+    return b
+  }
+  for (let i = 0; i < W * %ROWS%; i++) {
+    const at = d => i < d ? 0 : map[i - d]
+    const w = at(1), n = at(W), e = at(W - 1)
+    const c = [w == n, n == e, n == at(W + 1), w == at(2), n == at(W * 2), e == at(W - 2), !w, !n].map(Number).join('')
+    const tried = []
+    let v = -1
+    for (const g of [w, n, e, at(W - 3), 0]) if (v < 0 && !tried.includes(g)) bit(tried.length + c) ? v = g : tried.push(g)
+    if (v < 0) { for (v = 1; v < 256;) v = v * 2 + bit('x' + (w || n) + '_' + v); v -= 256 }
+    map[i] = v
+  }
+}
+
+// Collect each country as horizontal runs of cells
+map.forEach((id, i) => {
+  if (!id) return
+  const l = lands[id], x = i % W, y = floor(i / W), a = cos((y - 180) / 360 * PI)
+  l.area += a
+  l.top = min(l.top, y); l.bottom = y + 1
+  l.left = min(l.left, x); l.right = max(l.right, x + 1)
+  const r = l.runs.at(-1)
+  r && r[1] == y && r[0] + r[2] == x ? r[2]++ : l.runs.push([x, y, 1])
+})
+
+// Typeset the world: big countries get big type, coastlines crop the letters
+const typeset = () => {
+  const sheet = document.createElement('canvas'), g = sheet.getContext('2d')
+  const size = gl.getParameter(gl.MAX_TEXTURE_SIZE) < 8192 || matchMedia('(pointer:coarse)').matches ? 4096 : 8192
+  sheet.width = size; sheet.height = size / 2
+  const k = size / W
+  g.fillRect(0, 0, size, size)
+  g.fillStyle = '#fff'
+  g.textBaseline = 'middle'
+  for (const l of lands) if (l.area) {
+    const em = min(14, max(3.4, l.area ** .5 / 4)) * k
+    g.save()
+    g.beginPath()
+    for (const [x, y, n] of l.runs) g.rect(x * k - 2, y * k - 2, n * k + 4, k + 4)
+    g.clip()
+    g.font = `italic 800 ${em}px K,system-ui,sans-serif`
+    const word = l.hello + ' ', step = g.measureText(word).width
+    for (let y = l.top * k + em / 2, row = 0; y < l.bottom * k + em / 2; y += em, row++) {
+      // Stretch by latitude so letters keep their shape on the sphere
+      const s = 1 / max(.05, cos((y / k - 180) / 360 * PI))
+      g.setTransform(s, 0, 0, 1, l.left * k, y)
+      const n = (l.right - l.left) * k / s / step + 2
+      for (let j = 0; j < n; j++) g.fillText(word, (j - row % 2 / 2) * step, 0)
+    }
+    g.restore()
+  }
+  return sheet
+}
+
+const shader = `#version 300 es
+precision highp float;
+uniform vec3 v,s;
+uniform vec4 a;
+uniform sampler2D t,d;
+out vec4 o;
+vec3 h(int c){return vec3(c>>16,c>>8&255,c&255)/255.;}
+void main(){
+  vec2 p=(gl_FragCoord.xy-v.xy)/v.z;
+  float r=length(p),z=sqrt(max(0.,1.-r*r)),e=1./v.z;
+  vec3 q=vec3(p.x,p.y*a.z+z*a.y,z*a.z-p.y*a.y);
+  if(r>1.)q/=r;
+  vec2 u=vec2((atan(q.x,q.z)+a.x)/6.283185+.5,.5-asin(clamp(q.y,-1.,1.))/3.141593);
+  vec2 g=u*vec2(720,360)-.5,f=fract(g),k=vec2(0);
+  for(int i=0;i<4;i++){
+    ivec2 c=ivec2(i&1,i>>1),j=ivec2(floor(g))+c;
+    float m=texelFetch(d,ivec2((j.x+1440)%720,clamp(j.y,0,359)),0).r*255.;
+    vec2 w=mix(1.-f,f,vec2(c));
+    k+=w.x*w.y*vec2(m>.5,m>.5&&abs(m-a.w)<.5);
+  }
+  k=smoothstep(.38,.62,k);
+  float l=dot(q,s),y=smoothstep(-.09,.09,l),n=texture(t,u).r*k.x;
+  vec3 c=mix(mix(h(0x191a21),h(0x343746),k.x),mix(h(0xbd93f9),h(0xdcc6ff),k.x),y);
+  c=mix(c,h(0xff79c6),max(k.y,.55*exp(-l*l*90.)*(1.-n)));
+  c=mix(c,mix(h(0xf1fa8c),h(0x282a36),max(y,k.y)),n);
+  c*=.72+.28*sqrt(z);
+  float b=.4*exp((1.-r)*16.)*smoothstep(-.3,.5,l);
+  o=r>1.?vec4(h(0xbd93f9)*b,b):vec4(c,1);
+  o=mix(o,vec4(h(0xbd93f9)*b,b),smoothstep(1.-e*1.5,1.,r));
+  o+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.5)-.5)/128.*step(.004,b);
+}`
+
+// The view: longitude and latitude at the centre, in radians, and their speeds
+let lon = 0, lat = .5, vx = 0, vy = 0, spin = 0, R, X, Y, sel = 0, pointer, pinned, rest, moved, grabbed, frame, uniform, last = 0
+
+const look = () => {
+  if (!frame) frame = requestAnimationFrame(draw)
+}
+
+const sun = () => {
+  const r = PI / 180, d = Date.now() / 864e5 - 10957.5, g = (357.529 + .98560028 * d) * r
+  const L = (280.459 + .98564736 * d + 1.915 * sin(g) + .02 * sin(2 * g)) * r
+  return [atan2(cos(.40909) * sin(L), cos(L)) - (280.46062 + 360.98564737 * d) * r, asin(sin(.40909) * sin(L))]
+}
+
+// What's under this point of the screen (or, off the globe, under its centre)?
+const pick = ([x, y] = [X, Y]) => {
+  x = (x - X) / R; y = (Y - y) / R
+  if (hypot(x, y) > 1) x = y = 0
+  const z = (1 - x * x - y * y) ** .5
+  const a = atan2(x, z * cos(lat) - y * sin(lat)) + lon, b = asin(y * cos(lat) + z * sin(lat))
+  const col = floor((a / PI / 2 + .5) * W), row = floor((.5 - b / PI) * H)
+  return [map[min(row, H - 1) * W + (col % W + W) % W], a, b]
+}
+
+const name = (type, code) => new Intl.DisplayNames('en', { type }).of(code)
+const speech = globalThis.speechSynthesis
+// (Norwegian voices are tagged nb, for Bokmål)
+const voice = () => speech?.getVoices().find(v => sel && v.lang.replace('nb', 'no').split(/[-_]/)[0] == lands[sel].lang)
+
+// Long hellos shrink until they clear the globe
+const fit = () => {
+  title.style.fontSize = ''
+  const over = title.offsetWidth / $('main').clientWidth
+  if (over > 1) title.style.fontSize = parseFloat(getComputedStyle(title).fontSize) / over + 'px'
+}
+
+const caption = ([id, a, b], [sa, sb]) => {
+  const l = lands[id]
+  let text = 'Open water. '
+  if (id) text = name('region', l.code) + (l.lang == '-' ? ', where nobody has a mother tongue. ' : `, in ${name('language', l.lang)}. `)
+  const hour = floor(((a - sa) / PI / 2 + 9.52) % 1 * 24)
+  const up = sin(b) * sin(sb) + cos(b) * cos(sb) * cos(a - sa) > 0
+  text += `${up ? 'Daylight' : 'Dark'} there, around ${hour % 12 || 12} ${hour < 12 ? 'am' : 'pm'} by the sun.`
+  if ($('#s').textContent != text) $('#s').textContent = text
+  if (id == sel) return
+  sel = id
+  title.textContent = id ? l.hello : 'hello world'
+  title.lang = id ? l.lang : 'en'
+  title.dir = 'auto'
+  title.className = id ? 'w' : ''
+  fit()
+  button.hidden = !voice()
+}
+
+const draw = now => {
+  const dt = min(50, now - last) / 16
+  frame = 0; last = now
+  if (!grabbed) {
+    lon += vx * dt; lat += vy * dt
+    vx *= .94 ** dt; vy *= .94 ** dt
+    spin *= .95 ** dt
+  }
+  lat = max(-1.3, min(1.3, lat))
+  const s = sun(), at = lon - spin, found = pick(pointer)
+  if (spin < .02) { lon -= spin; spin = 0; caption(found, s) }
+  const D = canvas.width / innerWidth
+  gl.uniform3f(uniform('v'), X * D, canvas.height - Y * D, R * D)
+  gl.uniform4f(uniform('a'), at, sin(lat), cos(lat), sel)
+  gl.uniform3f(uniform('s'), cos(s[1]) * sin(s[0] - at), sin(s[1]), cos(s[1]) * cos(s[0] - at))
+  gl.drawArrays(gl.TRIANGLES, 0, 3)
+  if (spin || !grabbed && hypot(vx, vy) > 1e-4) look()
+}
+
+const resize = () => {
+  const w = innerWidth, h = innerHeight, D = min(2, devicePixelRatio), tall = h >= w
+  canvas.width = w * D; canvas.height = h * D
+  gl.viewport(0, 0, w * D, h * D)
+  // Measure with the two-line title, the tallest; draw() puts the caption back
+  title.textContent = 'hello world'
+  title.className = ''
+  button.hidden = true
+  sel = null
+  fit()
+  const top = $('main').offsetTop
+  X = w * (tall ? .5 : .68); Y = tall ? top / 2 : h * .5
+  R = tall ? max(40, min(w * .47, top / 2 - 8)) : min(w * .29, h * .46)
+  look()
+}
+
+if (gl) {
+  await document.fonts.load('9px K')
+  // Let the headline paint before the heavy lifting
+  await new Promise(r => setTimeout(r, 30))
+
+  // Runs again if the browser takes the GPU away and gives it back
+  const setup = () => {
+    const program = gl.createProgram()
+    for (const [type, src] of [[gl.VERTEX_SHADER, `#version 300 es
+void main(){gl_Position=vec4(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1,0,1);}`], [gl.FRAGMENT_SHADER, shader]]) {
+      const s = gl.createShader(type)
+      gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(program, s)
+    }
+    gl.linkProgram(program); gl.useProgram(program)
+    uniform = n => gl.getUniformLocation(program, n)
+    gl.uniform1i(uniform('d'), 1)
+
+    const texture = (unit, ...image) => {
+      gl.activeTexture(gl.TEXTURE0 + unit)
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1)
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, ...image)
+    }
+    texture(1, W, H, 0, gl.RED, gl.UNSIGNED_BYTE, map)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
+    const sheet = typeset()
+    texture(0, gl.RED, gl.UNSIGNED_BYTE, sheet)
+    sheet.width = 0
+    gl.generateMipmap(gl.TEXTURE_2D)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
+    const aniso = gl.getExtension('EXT_texture_filter_anisotropic')
+    if (aniso) gl.texParameteri(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8)
+  }
+  setup()
+  canvas.addEventListener('webglcontextlost', e => e.preventDefault())
+  canvas.addEventListener('webglcontextrestored', () => { setup(); resize() })
+
+  // Open on the visitor's side of the planet: their clock gives the longitude,
+  // and their locale the country, when the two agree
+  lon = -new Date().getTimezoneOffset() / 720 * PI
+  lat = .7
+  let home
+  // Some browsers report a locale that isn't a valid tag
+  try {
+    const { region } = new Intl.Locale(navigator.language).maximize()
+    home = lands.find(l => l.code == region)
+  } catch {}
+  if (home) {
+    // Aim inside its widest stretch, on the visitor's side; averages can land in the sea
+    const wide = ([, y, n]) => n * cos((y - 180) / 360 * PI)
+    const [x, y, n] = home.runs.reduce((a, b) => wide(b) > wide(a) ? b : a)
+    const there = (max(x + n / 4, min(x + n * .75, (lon / PI / 2 + .5) * W)) / W - .5) * 2 * PI
+    if (cos(there - lon) > .6) { lon = there; lat = (.5 - (y + .5) / H) * PI }
+  }
+  spin = still ? 0 : 3
+
+  const release = e => {
+    if (!e.isPrimary) return
+    // Held still before letting go: no fling
+    if (e.timeStamp - moved > 50) vx = vy = 0
+    grabbed = 0
+    look()
+  }
+  canvas.onpointerdown = e => {
+    if (!e.isPrimary || e.button) return
+    canvas.setPointerCapture(e.pointerId)
+    pinned = pointer = grabbed = [e.x, e.y]
+    lon -= spin
+    vx = vy = spin = 0
+    look()
+  }
+  // Pressing or resting on a country pins it, so it's still selected once the
+  // mouse has crossed its neighbours and left the globe for the button
+  const leave = () => { clearTimeout(rest); pointer = pinned; look() }
+  canvas.onpointermove = e => {
+    if (!e.isPrimary) return
+    if (!(e.buttons & 1)) grabbed = 0
+    clearTimeout(rest)
+    pointer = [e.x, e.y]
+    if (grabbed) {
+      vx = (grabbed[0] - e.x) / R / cos(lat)
+      vy = (e.y - grabbed[1]) / R
+      lon += vx; lat += vy
+      pinned = grabbed = pointer
+      moved = e.timeStamp
+      if (still) vx = vy = 0
+    } else if (hypot(e.x - X, e.y - Y) > R) leave()
+    else rest = setTimeout(() => pinned = pointer, 200)
+    look()
+  }
+  canvas.onpointerup = canvas.onpointercancel = release
+  canvas.onpointerleave = e => { if (e.pointerType == 'mouse') leave() }
+  canvas.onkeydown = e => {
+    const i = ['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp'].indexOf(e.key)
+    if (i < 0 || e.altKey || e.ctrlKey || e.metaKey) return
+    e.preventDefault()
+    clearTimeout(rest)
+    pointer = pinned = undefined
+    const d = i % 2 * .1 - .05
+    i < 2 ? lon += d : lat += d
+    look()
+  }
+  button.onclick = () => {
+    const u = new SpeechSynthesisUtterance(lands[sel].hello)
+    u.voice = voice(); u.lang = u.voice.lang
+    speech.cancel()
+    speech.speak(u)
+  }
+  if (speech) speech.onvoiceschanged = () => button.hidden = !voice()
+  onresize = resize
+  resize()
+  setInterval(look, 6e4)
+}
+</script>
