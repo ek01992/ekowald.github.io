@@ -1,21 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404</title>
-    <link rel="stylesheet" href="./styles.css">
-    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
-    <link rel="manifest" href="./site.webmanifest">
-</head>
-<body>
-    <div class="container">
-        <div class="content">
-            <h1>404</h1>
-            <p>Page not found</p>
-        </div>
-    </div>
-</body>
-</html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found, erik-dev</title>
+<meta name="theme-color" content="#282a36">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<style>
+* { margin: 0 }
+body {
+  min-height: 100vh; display: grid; align-content: end; box-sizing: border-box; padding: 5vh 5vw; overflow: hidden;
+  background: #282a36; color: #f8f8f2; font: 1.05rem/1.5 system-ui, sans-serif;
+}
+/* The home page's planet, all ocean */
+body::before {
+  content: ""; position: fixed; z-index: -1; left: 68vw; top: 50vh; width: min(58vw, 92vh); aspect-ratio: 1;
+  translate: -50% -50%; border-radius: 50%; box-shadow: -1vw 1vw 5vw #bd93f955;
+  background: linear-gradient(50deg, #bd93f9 45%, #ff79c6 56%, #191a21 68%);
+}
+h1 { font: italic 800 min(7rem, 11vw)/1 system-ui, sans-serif; color: #bd93f9; margin-bottom: 1.5rem }
+a { color: #8be9fd }
+a:focus-visible { outline: 3px solid #f1fa8c; outline-offset: 3px }
+@media (max-aspect-ratio: 1) { body::before { left: 50vw; top: 36vh; width: min(94vw, 60vh) } h1 { font-size: 4rem } }
+</style>
+<h1>open<br>water</h1>
+<p>There's no page at this address. <a href="/">Go back to land</a></p>
