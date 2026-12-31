@@ -73,15 +73,16 @@ export function encode(grid) {
     const v = grid[i], w = at(i - 1), n = at(i - W), e = at(i - W + 1), q = at(i - W - 1)
     const same = (a, b) => +(a === b)
     const c = '' + same(w, n) + same(n, e) + same(n, q) + same(w, at(i - 2)) + same(n, at(i - W * 2)) + same(e, at(i - W + 2)) + +!w + +!n
-    // Guess west, north, north-east, then sea; spell the id out if all miss.
+    // Guess west, north, north-east, further east, then sea. If all miss, spell
+    // the id out, given the neighbour.
     let tried = [], hit = 0
-    for (const g of [w, n, e, 0]) if (!tried.includes(g)) {
+    for (const g of [w, n, e, at(i - W + 3), 0]) if (!tried.includes(g)) {
       hit = v === g
       bit(tried.length + c, hit)
       if (hit) break
       tried.push(g)
     }
-    if (!hit) for (let k = 1, j = 8; j--;) { const b = v >> j & 1; bit('x' + k, b); k = k * 2 + b }
+    if (!hit) for (let k = 1, j = 8; j--;) { const b = v >> j & 1; bit('x' + (w || n) + '_' + k, b); k = k * 2 + b }
   }
   out.push(hi >>> 24, hi >>> 16 & 255, hi >>> 8 & 255, hi & 255)
   while (out.length % 3) out.push(0)

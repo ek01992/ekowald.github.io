@@ -23,7 +23,7 @@ main {
   pointer-events: none;
 }
 h1 {
-  font: italic 800 min(11rem, 12vw)/1.1 K, system-ui, sans-serif;
+  font: italic 800 min(11rem, 12vw, 20vh)/1.1 K, system-ui, sans-serif;
   color: #bd93f9; width: min-content; padding-block: .1em;
 }
 h1.w { white-space: nowrap }
@@ -39,6 +39,8 @@ small { display: block; margin-top: 2rem; max-width: 24rem; font-size: .9rem; co
   h1 { font-size: min(6rem, 13vh) }
   small { margin-top: 1rem }
 }
+/* Sideways phones: the headline needs the room */
+@media (max-height: 24rem) { small { display: none } }
 </style>
 <canvas tabindex="0" role="application" aria-label="Globe. Turn it with the arrow keys."></canvas>
 <main>
@@ -86,8 +88,8 @@ const map = new Uint8Array(W * H).fill(lands.length - 1)
     const c = [w == n, n == e, n == at(W + 1), w == at(2), n == at(W * 2), e == at(W - 2), !w, !n].map(Number).join('')
     const tried = []
     let v = -1
-    for (const g of [w, n, e, 0]) if (v < 0 && !tried.includes(g)) bit(tried.length + c) ? v = g : tried.push(g)
-    if (v < 0) { for (v = 1; v < 256;) v = v * 2 + bit('x' + v); v -= 256 }
+    for (const g of [w, n, e, at(W - 3), 0]) if (v < 0 && !tried.includes(g)) bit(tried.length + c) ? v = g : tried.push(g)
+    if (v < 0) { for (v = 1; v < 256;) v = v * 2 + bit('x' + (w || n) + '_' + v); v -= 256 }
     map[i] = v
   }
 }
@@ -165,7 +167,7 @@ void main(){
 }`
 
 // The view: longitude and latitude at the centre, in radians, and their speeds
-let lon = 0, lat = .5, vx = 0, vy = 0, spin = 0, R, X, Y, sel = 0, pointer, grabbed, frame, uniform, last = 0
+let lon = 0, lat = .5, vx = 0, vy = 0, spin = 0, R, X, Y, sel = 0, pointer, pinned, rest, moved, grabbed, frame, uniform, last = 0
 
 const look = () => {
   if (!frame) frame = requestAnimationFrame(draw)
@@ -189,7 +191,8 @@ const pick = ([x, y] = [X, Y]) => {
 
 const name = (type, code) => new Intl.DisplayNames('en', { type }).of(code)
 const speech = globalThis.speechSynthesis
-const voice = () => speech?.getVoices().find(v => sel && v.lang.split(/[-_]/)[0] == lands[sel].lang)
+// (Norwegian voices are tagged nb, for Bokmål)
+const voice = () => speech?.getVoices().find(v => sel && v.lang.replace('nb', 'no').split(/[-_]/)[0] == lands[sel].lang)
 
 // Long hellos shrink until they clear the globe
 const fit = () => {
@@ -239,9 +242,15 @@ const resize = () => {
   const w = innerWidth, h = innerHeight, D = min(2, devicePixelRatio), tall = h >= w
   canvas.width = w * D; canvas.height = h * D
   gl.viewport(0, 0, w * D, h * D)
-  X = w * (tall ? .5 : .68); Y = h * (tall ? .36 : .5)
-  R = tall ? min(w * .47, h * .3) : min(w * .29, h * .46)
+  // Measure with the two-line title, the tallest; draw() puts the caption back
+  title.textContent = 'hello world'
+  title.className = ''
+  button.hidden = true
+  sel = null
   fit()
+  const top = $('main').offsetTop
+  X = w * (tall ? .5 : .68); Y = tall ? top / 2 : h * .5
+  R = tall ? max(40, min(w * .47, top / 2 - 8)) : min(w * .29, h * .46)
   look()
 }
 
@@ -250,72 +259,99 @@ if (gl) {
   // Let the headline paint before the heavy lifting
   await new Promise(r => setTimeout(r, 30))
 
-  const program = gl.createProgram()
-  for (const [type, src] of [[gl.VERTEX_SHADER, `#version 300 es
+  // Runs again if the browser takes the GPU away and gives it back
+  const setup = () => {
+    const program = gl.createProgram()
+    for (const [type, src] of [[gl.VERTEX_SHADER, `#version 300 es
 void main(){gl_Position=vec4(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1,0,1);}`], [gl.FRAGMENT_SHADER, shader]]) {
-    const s = gl.createShader(type)
-    gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(program, s)
-  }
-  gl.linkProgram(program); gl.useProgram(program)
-  uniform = n => gl.getUniformLocation(program, n)
-  gl.uniform1i(uniform('d'), 1)
+      const s = gl.createShader(type)
+      gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(program, s)
+    }
+    gl.linkProgram(program); gl.useProgram(program)
+    uniform = n => gl.getUniformLocation(program, n)
+    gl.uniform1i(uniform('d'), 1)
 
-  const texture = (unit, ...image) => {
-    gl.activeTexture(gl.TEXTURE0 + unit)
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
-    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1)
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, ...image)
+    const texture = (unit, ...image) => {
+      gl.activeTexture(gl.TEXTURE0 + unit)
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1)
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, ...image)
+    }
+    texture(1, W, H, 0, gl.RED, gl.UNSIGNED_BYTE, map)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
+    const sheet = typeset()
+    texture(0, gl.RED, gl.UNSIGNED_BYTE, sheet)
+    sheet.width = 0
+    gl.generateMipmap(gl.TEXTURE_2D)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
+    const aniso = gl.getExtension('EXT_texture_filter_anisotropic')
+    if (aniso) gl.texParameteri(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8)
   }
-  texture(1, W, H, 0, gl.RED, gl.UNSIGNED_BYTE, map)
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
-  const sheet = typeset()
-  texture(0, gl.RED, gl.UNSIGNED_BYTE, sheet)
-  sheet.width = 0
-  gl.generateMipmap(gl.TEXTURE_2D)
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
-  const aniso = gl.getExtension('EXT_texture_filter_anisotropic')
-  if (aniso) gl.texParameteri(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8)
+  setup()
+  canvas.addEventListener('webglcontextlost', e => e.preventDefault())
+  canvas.addEventListener('webglcontextrestored', () => { setup(); resize() })
 
   // Open on the visitor's side of the planet: their clock gives the longitude,
   // and their locale the country, when the two agree
   lon = -new Date().getTimezoneOffset() / 720 * PI
   lat = .7
-  const home = lands.find(l => l && l.code == new Intl.Locale(navigator.language).region)
+  let home
+  // Some browsers report a locale that isn't a valid tag
+  try {
+    const { region } = new Intl.Locale(navigator.language).maximize()
+    home = lands.find(l => l.code == region)
+  } catch {}
   if (home) {
-    // Aim for the middle of its widest stretch; averages can land in the sea
-    const [x, y, n] = home.runs.reduce((a, b) => b[2] > a[2] ? b : a)
-    const there = ((x + n / 2) / W - .5) * 2 * PI
+    // Aim inside its widest stretch, on the visitor's side; averages can land in the sea
+    const wide = ([, y, n]) => n * cos((y - 180) / 360 * PI)
+    const [x, y, n] = home.runs.reduce((a, b) => wide(b) > wide(a) ? b : a)
+    const there = (max(x + n / 4, min(x + n * .75, (lon / PI / 2 + .5) * W)) / W - .5) * 2 * PI
     if (cos(there - lon) > .6) { lon = there; lat = (.5 - (y + .5) / H) * PI }
   }
   spin = still ? 0 : 3
 
-  const release = () => grabbed = 0
+  const release = e => {
+    if (!e.isPrimary) return
+    // Held still before letting go: no fling
+    if (e.timeStamp - moved > 50) vx = vy = 0
+    grabbed = 0
+    look()
+  }
   canvas.onpointerdown = e => {
+    if (!e.isPrimary || e.button) return
     canvas.setPointerCapture(e.pointerId)
-    pointer = grabbed = [e.x, e.y]
+    pinned = pointer = grabbed = [e.x, e.y]
     lon -= spin
     vx = vy = spin = 0
     look()
   }
+  // Pressing or resting on a country pins it, so it's still selected once the
+  // mouse has crossed its neighbours and left the globe for the button
+  const leave = () => { clearTimeout(rest); pointer = pinned; look() }
   canvas.onpointermove = e => {
+    if (!e.isPrimary) return
+    if (!(e.buttons & 1)) grabbed = 0
+    clearTimeout(rest)
+    pointer = [e.x, e.y]
     if (grabbed) {
       vx = (grabbed[0] - e.x) / R / cos(lat)
       vy = (e.y - grabbed[1]) / R
       lon += vx; lat += vy
-      grabbed = [e.x, e.y]
+      pinned = grabbed = pointer
+      moved = e.timeStamp
       if (still) vx = vy = 0
-    }
-    pointer = [e.x, e.y]
+    } else if (hypot(e.x - X, e.y - Y) > R) leave()
+    else rest = setTimeout(() => pinned = pointer, 200)
     look()
   }
   canvas.onpointerup = canvas.onpointercancel = release
-  // A tap leaves its country selected; a mouse that wanders off doesn't
-  canvas.onpointerleave = e => { if (e.pointerType == 'mouse') pointer = undefined; look() }
+  canvas.onpointerleave = e => { if (e.pointerType == 'mouse') leave() }
   canvas.onkeydown = e => {
     const i = ['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp'].indexOf(e.key)
-    if (i < 0) return
+    if (i < 0 || e.altKey || e.ctrlKey || e.metaKey) return
     e.preventDefault()
-    pointer = undefined
+    clearTimeout(rest)
+    pointer = pinned = undefined
     const d = i % 2 * .1 - .05
     i < 2 ? lon += d : lat += d
     look()
