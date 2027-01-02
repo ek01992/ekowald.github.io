@@ -1,9 +1,11 @@
 # erik-dev.com
 
 An island a day. Each day the page surveys a new imaginary island from the date
-and draws its nautical chart in the browser: coastline, contours, soundings, a
-harbour and a lighthouse that flashes in the rhythm printed beside it.
-`#2027-01-02` in the address opens that day's chart.
+and draws its nautical chart in the browser: coastline, shaded relief, contours,
+rivers, soundings, place names, rocks, a harbour and a lighthouse that flashes in
+the rhythm printed beside it. Point at the chart for a sounding, or drag across
+it to measure a course. `#2027-01-02` in the address opens that day's chart, and
+the chart switches to a night palette when the device is in dark mode.
 
 ## The 14 kB rule
 
