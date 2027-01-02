@@ -1,3 +1,400 @@
-<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>erik-dev</title><meta name="description" content="A live globe where every country is written in its own word for hello, in under 14 kB."><meta name="theme-color" content="#282a36"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23282a36'/><path d='M15 10H8L6 22h7M7 16h6M19 9l-2 14M27 9l-8 7 6 7' fill='none' stroke='%23bd93f9' stroke-width='3'/></svg>"><link rel="apple-touch-icon" href="apple-touch-icon.png"><style>@font-face{font-family:K;src:url(data:font/woff2;base64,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)}*{margin:0}body{height:100vh;height:100dvh;overflow:hidden;background:#282a36;color:#f8f8f2;font:1.05rem/1.5 system-ui,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}canvas:focus-visible{outline:3px solid #f1fa8c;outline-offset:-6px}main{position:fixed;left:5vw;bottom:5vh;width:34vw;pointer-events:none}h1{font:italic 800 min(11rem,12vw,20vh)/1.1 K,system-ui,sans-serif;color:#bd93f9;width:min-content;padding-block:.1em}h1.w{white-space:nowrap}#s{min-height:3em;text-wrap:balance}button{pointer-events:auto;margin:1rem 0 0;padding:.5em 1.1em;border:0;border-radius:2em;background:#ff79c6;color:#282a36;font:600 1em system-ui,sans-serif;cursor:pointer}button:focus-visible{outline:3px solid #f1fa8c;outline-offset:3px}small{display:block;margin-top:2rem;max-width:24rem;font-size:.9rem;color:#b6bbd4}@media(max-aspect-ratio:1){main{width:90vw;bottom:3vh}h1{font-size:min(6rem,13vh)}small{margin-top:1rem}}@media(max-height:24rem){small{display:none}}</style><canvas tabindex="0" role="application" aria-label="Globe. Turn it with the arrow keys."></canvas><main><div aria-live="polite"><h1>hello world</h1><p id="s">Every country, written in its own hello.</p></div><button hidden>Hear it</button><small>Drag the globe or point at a country. Map, type and code arrive together in <span id="b">under 14,000</span> bytes.</small></main><script type="module">const R=t=>document.querySelector(t),{sin:g,cos:h,asin:Z,atan2:J,floor:C,min:y,max:X,hypot:H,PI:v}=Math,p=R("canvas"),w=R("h1"),j=R("button"),r=p.getContext("webgl2",{antialias:!1}),Q=matchMedia("(prefers-reduced-motion:reduce)").matches,m=720,L=360,ee=performance.getEntriesByType("navigation")[0]?.encodedBodySize;ee&&(R("#b").textContent=ee.toLocaleString("en"));const S=[0];for(const[,t,o,n]of"hello en USGBCAAULRGHNASSGYBZBSJMTTGMSBFKGSKYVIVC|hola es ESMXGTHNSVNICRPACUDOCOVEECPEBOCLARUYGQPR|olá pt PTBRAOMZGWCVTL|bonjour fr FRCIGACGCMBJTGBFGNNCTFPF|hallo de DEAT|hallo nl NLBESR|grüezi gsw CH|moien lb LU|ciao it IT|hej da DK|hej sv SEAX|hei no NO|moi fi FI|halló is IS|hey fo FO|aluu kl GL|dia duit ga IE|tere et EE|sveiki lv LV|labas lt LT|cześć pl PL|ahoj cs CZ|ahoj sk SK|szia hu HU|živjo sl SI|bok hr HR|zdravo bs BA|здраво sr RSME|здраво mk MK|përshëndetje sq ALXK|γεια el GRCY|здравей bg BG|salut ro ROMD|привіт uk UA|прывітанне be BY|привет ru RU|merhaba tr TR|გამარჯობა ka GE|բարև hy AM|salam az AZ|сәлем kk KZ|салам ky KG|salom uz UZ|salam tk TM|салом tg TJ|сайн уу mn MN|你好 zh CNTW|こんにちは ja JP|안녕하세요 ko KRKP|xin chào vi VN|สวัสดี th TH|ສະບາຍດີ lo LA|សួស្តី km KH|မင်္ဂလာပါ my MM|helo ms MYBN|halo id ID|kumusta fil PH|नमस्ते hi IN|नमस्ते ne NP|হ্যালো bn BD|سلام ur PK|سلام ps AF|سلام fa IR|ආයුබෝවන් si LK|སྐུ་གཟུགས་བཟང་པོ dz BT|مرحبا ar SAAEQAKWOMYEIQSYLBJOPSEGLYTNDZMASDMREHTDKM|שלום he IL|ሰላም am ET|ሰላም ti ER|iska warran so SODJ|habari sw KETZ|oli otya lg UG|muraho rw RW|amahoro rn BI|balao sg CF|mbote ln CD|muli shani bem ZM|mhoro sn ZW|moni ny MW|dumela tn BW|sawubona zu ZA|sawubona ss SZ|lumela st LS|salama mg MG|sannu ha NGNE|i ni ce bm ML|na nga def wo SN|kushe kri SL|bonjou ht HT|mba'éichapa gn PY|bula fj FJ|gude tpi PG|halo bi VU|talofa sm WS|kia ora mi NZ|bonzour mfe MU|mauri gil KI|brr - AQ".matchAll(/([^|]+) ([^ |]+) ([A-Z]+)/g))for(const i of n.match(/../g))S.push({hello:t,lang:o,code:i,area:0,runs:[],top:L,left:m,right:0});const M=new Uint8Array(m*L).fill(S.length-1);{const t=atob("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"),o={};let n=0,i=2**32-1,e=0,s=0;const c=()=>e=(e<<8|t.charCodeAt(s++))>>>0;c(c(c(c())));const d=l=>{const a=o[l]??=[.4,.4],f=n+C((i-n)*a[1]/(a[0]+a[1])),x=+(e<=f);for(x?i=f:n=f+1,a[x]++;!((n^i)>>>24);)n=n<<8>>>0,i=(i<<8|255)>>>0,c();return x};for(let l=0;l<m*336;l++){const a=U=>l<U?0:M[l-U],f=a(1),x=a(m),P=a(m-1),ie=[f==x,x==P,x==a(m+1),f==a(2),x==a(m*2),P==a(m-2),!f,!x].map(Number).join(""),G=[];let T=-1;for(const U of[f,x,P,a(m-3),0])T<0&&!G.includes(U)&&(d(G.length+ie)?T=U:G.push(U));if(T<0){for(T=1;T<256;)T=T*2+d("x"+(f||x)+"_"+T);T-=256}M[l]=T}}M.forEach((t,o)=>{if(!t)return;const n=S[t],i=o%m,e=C(o/m),s=h((e-180)/360*v);n.area+=s,n.top=y(n.top,e),n.bottom=e+1,n.left=y(n.left,i),n.right=X(n.right,i+1);const c=n.runs.at(-1);c&&c[1]==e&&c[0]+c[2]==i?c[2]++:n.runs.push([i,e,1])});const se=()=>{const t=document.createElement("canvas"),o=t.getContext("2d"),n=r.getParameter(r.MAX_TEXTURE_SIZE)<8192||matchMedia("(pointer:coarse)").matches?4096:8192;t.width=n,t.height=n/2;const i=n/m;o.fillRect(0,0,n,n),o.fillStyle="#fff",o.textBaseline="middle";for(const e of S)if(e.area){const s=y(14,X(3.4,e.area**.5/4))*i;o.save(),o.beginPath();for(const[l,a,f]of e.runs)o.rect(l*i-2,a*i-2,f*i+4,i+4);o.clip(),o.font=`italic 800 ${s}px K,system-ui,sans-serif`;const c=e.hello+" ",d=o.measureText(c).width;for(let l=e.top*i+s/2,a=0;l<e.bottom*i+s/2;l+=s,a++){const f=1/X(.05,h((l/i-180)/360*v));o.setTransform(f,0,0,1,e.left*i,l);const x=(e.right-e.left)*i/f/d+2;for(let P=0;P<x;P++)o.fillText(c,(P-a%2/2)*d,0)}o.restore()}return t},ce=`#version 300 es
-precision highp float;uniform vec3 v,s;uniform vec4 a;uniform sampler2D t,d;out vec4 o;vec3 h(int c){return vec3(c>>16,c>>8&255,c&255)/255.;}void main(){vec2 p=(gl_FragCoord.xy-v.xy)/v.z;float r=length(p),z=sqrt(max(0.,1.-r*r)),e=1./v.z;vec3 q=vec3(p.x,p.y*a.z+z*a.y,z*a.z-p.y*a.y);if(r>1.)q/=r;vec2 u=vec2((atan(q.x,q.z)+a.x)/6.283185+.5,.5-asin(clamp(q.y,-1.,1.))/3.141593);vec2 g=u*vec2(720,360)-.5,f=fract(g),k=vec2(0);for(int i=0;i<4;i++){ivec2 c=ivec2(i&1,i>>1),j=ivec2(floor(g))+c;float m=texelFetch(d,ivec2((j.x+1440)%720,clamp(j.y,0,359)),0).r*255.;vec2 w=mix(1.-f,f,vec2(c));k+=w.x*w.y*vec2(m>.5,m>.5&&abs(m-a.w)<.5);}k=smoothstep(.38,.62,k);float l=dot(q,s),y=smoothstep(-.09,.09,l),n=texture(t,u).r*k.x;vec3 c=mix(mix(h(0x191a21),h(0x343746),k.x),mix(h(0xbd93f9),h(0xdcc6ff),k.x),y);c=mix(c,h(0xff79c6),max(k.y,.55*exp(-l*l*90.)*(1.-n)));c=mix(c,mix(h(0xf1fa8c),h(0x282a36),max(y,k.y)),n);c*=.72+.28*sqrt(z);float b=.4*exp((1.-r)*16.)*smoothstep(-.3,.5,l);o=r>1.?vec4(h(0xbd93f9)*b,b):vec4(c,1);o=mix(o,vec4(h(0xbd93f9)*b,b),smoothstep(1.-e*1.5,1.,r));o+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.5)-.5)/128.*step(.004,b);}`;let E=0,u=.5,D=0,A=0,_=0,z,q,F,N=0,k,K,B,te,b,W,O,oe=0;const I=()=>{W||(W=requestAnimationFrame(me))},ae=()=>{const t=v/180,o=Date.now()/864e5-10957.5,n=(357.529+.98560028*o)*t,i=(280.459+.98564736*o+1.915*g(n)+.02*g(2*n))*t;return[J(h(.40909)*g(i),h(i))-(280.46062+360.98564737*o)*t,Z(g(.40909)*g(i))]},le=([t,o]=[q,F])=>{t=(t-q)/z,o=(F-o)/z,H(t,o)>1&&(t=o=0);const n=(1-t*t-o*o)**.5,i=J(t,n*h(u)-o*g(u))+E,e=Z(o*h(u)+n*g(u)),s=C((i/v/2+.5)*m),c=C((.5-e/v)*L);return[M[y(c,L-1)*m+(s%m+m)%m],i,e]},ne=(t,o)=>new Intl.DisplayNames("en",{type:t}).of(o),$=globalThis.speechSynthesis,V=()=>$?.getVoices().find(t=>N&&t.lang.replace("nb","no").split(/[-_]/)[0]==S[N].lang),re=()=>{w.style.fontSize="";const t=w.offsetWidth/R("main").clientWidth;t>1&&(w.style.fontSize=parseFloat(getComputedStyle(w).fontSize)/t+"px")},fe=([t,o,n],[i,e])=>{const s=S[t];let c="Open water. ";t&&(c=ne("region",s.code)+(s.lang=="-"?", where nobody has a mother tongue. ":`, in ${ne("language",s.lang)}. `));const d=C(((o-i)/v/2+9.52)%1*24),l=g(n)*g(e)+h(n)*h(e)*h(o-i)>0;c+=`${l?"Daylight":"Dark"} there, around ${d%12||12} ${d<12?"am":"pm"} by the sun.`,R("#s").textContent!=c&&(R("#s").textContent=c),t!=N&&(N=t,w.textContent=t?s.hello:"hello world",w.lang=t?s.lang:"en",w.dir="auto",w.className=t?"w":"",re(),j.hidden=!V())},me=t=>{const o=y(50,t-oe)/16;W=0,oe=t,b||(E+=D*o,u+=A*o,D*=.94**o,A*=.94**o,_*=.95**o),u=X(-1.3,y(1.3,u));const n=ae(),i=E-_,e=le(k);_<.02&&(E-=_,_=0,fe(e,n));const s=p.width/innerWidth;r.uniform3f(O("v"),q*s,p.height-F*s,z*s),r.uniform4f(O("a"),i,g(u),h(u),N),r.uniform3f(O("s"),h(n[1])*g(n[0]-i),g(n[1]),h(n[1])*h(n[0]-i)),r.drawArrays(r.TRIANGLES,0,3),(_||!b&&H(D,A)>1e-4)&&I()},Y=()=>{const t=innerWidth,o=innerHeight,n=y(2,devicePixelRatio),i=o>=t;p.width=t*n,p.height=o*n,r.viewport(0,0,t*n,o*n),w.textContent="hello world",w.className="",j.hidden=!0,N=null,re();const e=R("main").offsetTop;q=t*(i?.5:.68),F=i?e/2:o*.5,z=i?X(40,y(t*.47,e/2-8)):y(t*.29,o*.46),I()};if(r){await document.fonts.load("9px K"),await new Promise(e=>setTimeout(e,30));const t=()=>{const e=r.createProgram();for(const[l,a]of[[r.VERTEX_SHADER,`#version 300 es
-void main(){gl_Position=vec4(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1,0,1);}`],[r.FRAGMENT_SHADER,ce]]){const f=r.createShader(l);r.shaderSource(f,a),r.compileShader(f),r.attachShader(e,f)}r.linkProgram(e),r.useProgram(e),O=l=>r.getUniformLocation(e,l),r.uniform1i(O("d"),1);const s=(l,...a)=>{r.activeTexture(r.TEXTURE0+l),r.bindTexture(r.TEXTURE_2D,r.createTexture()),r.pixelStorei(r.UNPACK_ALIGNMENT,1),r.texImage2D(r.TEXTURE_2D,0,r.R8,...a)};s(1,m,L,0,r.RED,r.UNSIGNED_BYTE,M),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MIN_FILTER,r.NEAREST);const c=se();s(0,r.RED,r.UNSIGNED_BYTE,c),c.width=0,r.generateMipmap(r.TEXTURE_2D),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MIN_FILTER,r.LINEAR_MIPMAP_LINEAR);const d=r.getExtension("EXT_texture_filter_anisotropic");d&&r.texParameteri(r.TEXTURE_2D,d.TEXTURE_MAX_ANISOTROPY_EXT,8)};t(),p.addEventListener("webglcontextlost",e=>e.preventDefault()),p.addEventListener("webglcontextrestored",()=>{t(),Y()}),E=-new Date().getTimezoneOffset()/720*v,u=.7;let o;try{const{region:e}=new Intl.Locale(navigator.language).maximize();o=S.find(s=>s.code==e)}catch{}if(o){const e=([,a,f])=>f*h((a-180)/360*v),[s,c,d]=o.runs.reduce((a,f)=>e(f)>e(a)?f:a),l=(X(s+d/4,y(s+d*.75,(E/v/2+.5)*m))/m-.5)*2*v;h(l-E)>.6&&(E=l,u=(.5-(c+.5)/L)*v)}_=Q?0:3;const n=e=>{e.isPrimary&&(e.timeStamp-te>50&&(D=A=0),b=0,I())};p.onpointerdown=e=>{!e.isPrimary||e.button||(p.setPointerCapture(e.pointerId),K=k=b=[e.x,e.y],E-=_,D=A=_=0,I())};const i=()=>{clearTimeout(B),k=K,I()};p.onpointermove=e=>{e.isPrimary&&(e.buttons&1||(b=0),clearTimeout(B),k=[e.x,e.y],b?(D=(b[0]-e.x)/z/h(u),A=(e.y-b[1])/z,E+=D,u+=A,K=b=k,te=e.timeStamp,Q&&(D=A=0)):H(e.x-q,e.y-F)>z?i():B=setTimeout(()=>K=k,200),I())},p.onpointerup=p.onpointercancel=n,p.onpointerleave=e=>{e.pointerType=="mouse"&&i()},p.onkeydown=e=>{const s=["ArrowLeft","ArrowRight","ArrowDown","ArrowUp"].indexOf(e.key);if(s<0||e.altKey||e.ctrlKey||e.metaKey)return;e.preventDefault(),clearTimeout(B),k=K=void 0;const c=s%2*.1-.05;s<2?E+=c:u+=c,I()},j.onclick=()=>{const e=new SpeechSynthesisUtterance(S[N].hello);e.voice=V(),e.lang=e.voice.lang,$.cancel(),$.speak(e)},$&&($.onvoiceschanged=()=>j.hidden=!V()),onresize=Y,Y(),setInterval(I,6e4)}</script>
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An island a day, erik-dev</title>
+<meta name="description" content="Every day this page surveys a new imaginary island and draws its nautical chart in your browser, from a single file under 14 kB.">
+<meta name="theme-color" content="#fdfcf6">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<style>
+/* The colours of a paper nautical chart: white deeps, blue shallows, buff
+   land, black ink, and magenta for anything a navigator must not miss. */
+:root {
+  --paper: #fdfcf6; --ink: #22211d; --magenta: #a3217e;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", P052, Georgia, serif;
+  color-scheme: light;
+}
+* { margin: 0; box-sizing: border-box }
+body { height: 100vh; height: 100dvh; overflow: hidden; background: var(--paper); color: var(--ink); font: 1rem/1.5 var(--serif) }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none }
+
+/* The title block */
+main { position: fixed; left: 2.4rem; top: 2.4rem; width: 21rem; padding: 1.1rem 1.3rem 1.2rem; background: var(--paper) }
+h1 { font: 400 2.5rem/1.05 var(--serif); letter-spacing: .01em; text-wrap: balance }
+#when { margin-top: .5rem; font-size: 1.125rem; font-style: italic }
+#notes { margin-top: .75rem; font-size: .9375rem }
+#lead { margin-top: .75rem; min-height: 1.5em; color: var(--magenta); font-style: italic }
+nav { display: flex; gap: .6rem; margin-top: .9rem }
+button {
+  padding: .4em .9em; border: 1px solid var(--ink); border-radius: 0; background: none; color: inherit;
+  font: inherit; font-size: .9375rem; cursor: pointer;
+}
+button:hover:enabled { background: var(--ink); color: var(--paper) }
+button:disabled { opacity: .4; cursor: default }
+small { display: block; margin-top: 1rem; font-size: .8125rem; line-height: 1.45 }
+a { color: var(--magenta) }
+:focus-visible { outline: 2px solid var(--magenta); outline-offset: 3px }
+
+/* The lighthouse: lit only for as long as its real rhythm says */
+#light {
+  position: fixed; width: 44px; height: 44px; margin: -22px; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(#fff 8%, #ffd84d 22%, #ffd84d55 45%, #ffd84d00 70%);
+}
+
+/* Phones and upright windows: the title block becomes a footer */
+@media (max-width: 47rem), (max-aspect-ratio: 1) {
+  main { inset: auto 1.4rem 1.4rem; width: auto; padding: .8rem 1rem .9rem }
+  h1 { font-size: 1.75rem }
+  #when { margin-top: .2rem; font-size: 1rem }
+  #notes { display: none }
+  #lead, nav { margin-top: .5rem }
+  small { margin-top: .6rem }
+}
+@media (max-height: 30rem) { small { display: none } }
+</style>
+
+<canvas role="img" aria-label="A nautical chart of an imaginary island."></canvas>
+<i id="light"></i>
+<main>
+  <h1>An island a day</h1>
+  <p id="when">Surveyed afresh every morning</p>
+  <p id="notes">Depths in fathoms, heights in metres.</p>
+  <p id="lead">Point at the chart to take a sounding.</p>
+  <nav aria-label="Other days">
+    <button id="prev">Previous day</button>
+    <button id="next" disabled>Next day</button>
+  </nav>
+  <small>
+    The island isn't real, and there's a new one every day. Your browser drew this chart from a page of
+    <span id="bytes">under 14,000</span> bytes, small enough to arrive in the first ten network packets.
+    Made by Erik Kowald, whose code is <a href="https://github.com/ek01992">on GitHub</a>.
+    <noscript>The chart needs JavaScript to be drawn.</noscript>
+  </small>
+</main>
+
+<script type="module">
+const $ = q => document.querySelector(q)
+const { sin, cos, atan2, floor, ceil, round, min, max, abs, hypot, PI } = Math
+const canvas = $('canvas'), g = canvas.getContext('2d'), light = $('#light')
+const SERIF = getComputedStyle(document.body).fontFamily
+const INK = '#22211d', MAGENTA = '#a3217e', SEPIA = '#9c7a3a', BLUE = '#5f9fbd'
+// Fill colours, as the little-endian pixels a canvas stores
+const pixel = hex => (0xff000000 | (hex & 255) << 16 | hex & 0xff00 | hex >> 16) >>> 0
+const LAND = pixel(0xf1e0a8), DRYING = pixel(0xc9d9a6), SHALLOW = pixel(0xb5d9ea), SHELF = pixel(0xdcedf3), DEEP = pixel(0xfdfcf6)
+
+const METRES = 1200, FATHOMS = 90  // per unit of height, above and below the sea
+const CELL = 3                     // CSS pixels between height samples
+
+const bytes = performance.getEntriesByType('navigation')[0]?.encodedBodySize
+if (bytes) $('#bytes').textContent = bytes.toLocaleString('en')
+
+// ---- Which day ----------------------------------------------------------
+
+const today = () => { const d = new Date; return new Date(d.getFullYear(), d.getMonth(), d.getDate()) }
+const stamp = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, 0)).join('-')
+// The address can name a day, as #2027-01-02. Tomorrow hasn't been surveyed yet.
+const chosen = () => {
+  const m = /^#(\d{4})-(\d\d)-(\d\d)$/.exec(location.hash), d = m && new Date(m[1], m[2] - 1, m[3])
+  return d <= today() && d > 0 ? d : today()
+}
+const go = by => {
+  const d = chosen()
+  d.setDate(d.getDate() + by)
+  if (d <= today()) location.hash = stamp(d)
+}
+
+// ---- Survey: everything about a day's island follows from its date --------
+
+const survey = date => {
+  let seed = 2166136261
+  for (const c of stamp(date)) seed = Math.imul(seed ^ c.charCodeAt(), 16777619)
+  const random = () => {
+    let t = seed += 0x6d2b79f5
+    t = Math.imul(t ^ t >>> 15, t | 1)
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61)
+    return ((t ^ t >>> 14) >>> 0) / 2 ** 32
+  }
+  const among = list => list[floor(random() * list.length)]
+  const salt = seed
+
+  // Smooth noise from a lattice of hashed values, then layered at rising detail
+  const lattice = (x, y) => {
+    let n = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ salt
+    n = Math.imul(n ^ n >>> 13, 1274126177)
+    return ((n ^ n >>> 16) >>> 0) / 2 ** 31 - 1
+  }
+  const noise = (x, y) => {
+    const i = floor(x), j = floor(y), u = x - i, v = y - j
+    const a = u * u * u * (u * (u * 6 - 15) + 10), b = v * v * v * (v * (v * 6 - 15) + 10)
+    const top = lattice(i, j) + a * (lattice(i + 1, j) - lattice(i, j))
+    return top + b * (lattice(i, j + 1) + a * (lattice(i + 1, j + 1) - lattice(i, j + 1)) - top)
+  }
+  const layers = (x, y, n) => {
+    let sum = 0, size = .5
+    for (; n--; size /= 2, x = x * 2 + 17, y = y * 2 + 31) sum += size * noise(x, y)
+    return sum
+  }
+
+  // Height at a point, where the island roughly fills the unit circle.
+  // Positive is land. The ground is bent before it's raised, for bays and spits.
+  const height = (x, y) => {
+    const bx = x + .35 * layers(x * 1.4 + 5, y * 1.4, 3), by = y + .35 * layers(x * 1.4, y * 1.4 + 7, 3)
+    return .42 + 1.1 * layers(bx * 1.7, by * 1.7, 5) - .75 * (x * x + y * y)
+  }
+  // Where a walk in from the open sea makes landfall
+  const landfall = angle => {
+    let r = 1.8
+    while (r > 0 && height(r * cos(angle), r * sin(angle)) <= 0) r -= .004
+    return [r, angle]
+  }
+  const at = ([r, angle], inland = 0) => [(r - inland) * cos(angle), (r - inland) * sin(angle)]
+
+  const word = () => {
+    let w = ''
+    for (let n = 2 + (random() < .3); n--;) w += among('b,br,c,d,dr,f,g,gl,h,k,l,m,n,p,r,s,sk,st,t,th,v,w'.split(',')) + among('a,a,a,e,e,i,i,o,o,u,ae,ou'.split(','))
+    w += among(',,n,r,s,l,th,nd,rn,ck,m,ch'.split(','))
+    return w[0].toUpperCase() + w.slice(1)
+  }
+  const name = among(['Isle of #', '# Island', 'Saint #', '# Holm', 'Inis #', 'Great #', 'The #s']).replace('#', word())
+  const peak = among(['Mount #', '# Fell', 'Ben #', '# Law', '# Pike']).replace('#', word())
+  const port = among(['Port #', '# Haven', '#wick', '#mouth', 'Saint #’s']).replace('#', word())
+
+  // The summit, to the nearest hundredth of the island
+  let summit = [0, 0], crown = 0
+  for (let y = -1; y < 1; y += .01) for (let x = -1; x < 1; x += .01) {
+    const z = height(x, y)
+    if (z > crown) crown = z, summit = [x, y]
+  }
+
+  const bearing = random() * 2 * PI
+  return {
+    date, name, peak, port, height, at, summit,
+    top: round(crown * METRES),
+    lamp: landfall(bearing),
+    quay: landfall(bearing + PI * (.6 + .8 * random())),
+    flashes: 1 + floor(random() * 3),
+    period: among([6, 10, 15, 20]),
+    miles: 2 + 5 * random(),                       // nautical miles from the middle to the unit circle
+    north: (24 + 40 * random()) * among([60, -60]), // latitude of the middle, in minutes of arc
+    east: (180 * random()) * among([60, -60]),
+    variation: round(12 * random()) * among([1, -1]),
+  }
+}
+
+// ---- Drawing ------------------------------------------------------------
+
+let chart, X, Y, R, flashing
+
+const draw = () => {
+  const w = innerWidth, h = innerHeight, D = min(2, devicePixelRatio)
+  const { height, at, top } = chart
+  canvas.width = w * D; canvas.height = h * D
+
+  // The island takes the space the title block leaves
+  const block = $('main').getBoundingClientRect(), aside = block.width < w * .6
+  X = aside ? (block.right + w) / 2 : w / 2
+  Y = aside ? h / 2 : block.top / 2 + 8
+  R = aside ? min(w - block.right, h) * .37 : min(w * .47, block.top * .4)
+  const sx = x => X + x * R, sy = y => Y + y * R
+
+  // Sample the heights on a grid
+  const cols = ceil(w / CELL) + 2, rows = ceil(h / CELL) + 2, grid = new Float32Array(cols * rows)
+  for (let j = 0, k = 0; j < rows; j++) for (let i = 0; i < cols; i++, k++)
+    grid[k] = height((i * CELL - X) / R, (j * CELL - Y) / R)
+
+  // Tints, a pixel at a time
+  const image = g.createImageData(canvas.width, canvas.height), out = new Uint32Array(image.data.buffer)
+  const step = 1 / CELL / D
+  for (let y = 0, k = 0; y < canvas.height; y++) {
+    const j = floor(y * step), v = y * step - j, row = j * cols
+    for (let x = 0; x < canvas.width; x++, k++) {
+      const i = floor(x * step), u = x * step - i, a = grid[row + i], b = grid[row + i + cols]
+      const north = a + u * (grid[row + i + 1] - a), z = north + v * (b + u * (grid[row + i + cols + 1] - b) - north)
+      out[k] = z > 0 ? LAND : z > -1 / FATHOMS ? DRYING : z > -5 / FATHOMS ? SHALLOW : z > -10 / FATHOMS ? SHELF : DEEP
+    }
+  }
+  g.putImageData(image, 0, 0)
+  g.setTransform(D, 0, 0, D, 0, 0)
+  g.lineJoin = g.lineCap = 'round'
+
+  // Contour lines: in each grid square, join the points where a level crosses its sides
+  const contour = (level, colour, width) => {
+    g.beginPath()
+    for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+      const k = j * cols + i, a = grid[k] - level, b = grid[k + 1] - level, c = grid[k + cols + 1] - level, d = grid[k + cols] - level
+      const inside = (a > 0) + (b > 0) + (c > 0) + (d > 0)
+      if (!inside || inside == 4) continue
+      const cuts = []
+      if (a > 0 != b > 0) cuts.push(i + a / (a - b), j)
+      if (b > 0 != c > 0) cuts.push(i + 1, j + b / (b - c))
+      if (c > 0 != d > 0) cuts.push(i + d / (d - c), j + 1)
+      if (d > 0 != a > 0) cuts.push(i, j + a / (a - d))
+      for (let n = 0; n < cuts.length; n += 4) {
+        g.moveTo(cuts[n] * CELL, cuts[n + 1] * CELL)
+        g.lineTo(cuts[n + 2] * CELL, cuts[n + 3] * CELL)
+      }
+    }
+    g.strokeStyle = colour; g.lineWidth = width
+    g.stroke()
+  }
+  for (const fathoms of [5, 10, 20, 50]) contour(-fathoms / FATHOMS, BLUE, .6)
+  const interval = top > 700 ? 100 : 50
+  for (let m = interval; m < top; m += interval) contour(m / METRES, SEPIA, m % (interval * 5) ? .5 : 1.1)
+  contour(0, INK, 1.3)
+
+  // Lettering, on a wash of paper so the linework doesn't fight it
+  const clear = (x, y) => x > 34 && x < w - 34 && y > 28 && y < h - 28 &&
+    (x < block.left - 16 || x > block.right + 16 || y < block.top - 12 || y > block.bottom + 20)
+  const write = (text, x, y, style = '', size = 13, colour = INK, align = 'left') => {
+    g.font = `${style} ${size}px ${SERIF}`
+    g.textAlign = align
+    g.strokeStyle = '#fdfcf6cc'; g.lineWidth = 3
+    g.strokeText(text, x, y)
+    g.fillStyle = colour
+    g.fillText(text, x, y)
+  }
+  const dot = (x, y, r, colour = INK) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = colour; g.fill() }
+
+  const [lx, ly] = at(chart.lamp, .012).map((v, i) => i ? sy(v) : sx(v)), seaward = chart.lamp[1]
+
+  // Soundings: depths scattered over the water, as a survey ship would log them
+  g.textBaseline = 'middle'
+  for (let y = 40; y < h; y += 58) for (let x = 40 + y % 116 / 4; x < w; x += 66) {
+    const jx = x + 18 * sin(y * 7 + x), jy = y + 18 * cos(x * 5 + y)
+    const depth = round(-height((jx - X) / R, (jy - Y) / R) * FATHOMS)
+    if (depth > 1 && clear(jx, jy) && jx < w - 84 && hypot(jx - lx, jy - ly) > 50) write(depth, jx, jy, 'italic', 11.5, '#4b4a45', 'center')
+  }
+
+  // Summit, harbour and light
+  const px = sx(chart.summit[0]), py = sy(chart.summit[1])
+  dot(px, py, 2)
+  write(top, px + 6, py, '', 12)
+  write(chart.peak, px, py - 14, '', 13, INK, 'center')
+
+  const [qx, qy] = at(chart.quay, .05)
+  g.beginPath(); g.arc(sx(qx), sy(qy), 3.2, 0, 7)
+  g.fillStyle = '#fdfcf6'; g.fill()
+  g.strokeStyle = INK; g.lineWidth = 1.3; g.stroke()
+  write(chart.port, sx(qx), sy(qy) + 15, '', 13, INK, 'center')
+
+  g.save()
+  g.translate(lx, ly); g.rotate(seaward + .5)  // the flare leans seaward
+  g.beginPath(); g.moveTo(3, 0); g.quadraticCurveTo(14, -7, 24, 0); g.quadraticCurveTo(14, 7, 3, 0)
+  g.fillStyle = MAGENTA; g.fill()
+  g.restore()
+  dot(lx, ly, 2.4)
+  const rhythm = `Fl${chart.flashes > 1 ? `(${chart.flashes})` : ''} ${chart.period}s`
+  const side = cos(seaward) < 0 ? -1 : 1
+  write(rhythm, lx + side * (4 + 30 * abs(cos(seaward))), ly + 34 * sin(seaward + .25), 'italic', 12, MAGENTA, side < 0 ? 'right' : 'left')
+  light.style.left = lx + 'px'; light.style.top = ly + 'px'
+
+  // Compass rose: true north outside, magnetic north within
+  {
+    const r = min(78, w * .12, h * .15), cx = w - r - 40, cy = aside ? h - r - 44 : r + 38
+    g.strokeStyle = g.fillStyle = MAGENTA; g.lineWidth = .8
+    const ring = (radius, turn, every) => {
+      g.beginPath()
+      g.arc(cx, cy, radius, 0, 7)
+      for (let deg = 0; deg < 360; deg += every) {
+        const t = (deg + turn - 90) * PI / 180, len = deg % 90 ? deg % 30 ? 4 : 8 : 12
+        g.moveTo(cx + radius * cos(t), cy + radius * sin(t))
+        g.lineTo(cx + (radius - len) * cos(t), cy + (radius - len) * sin(t))
+      }
+      g.stroke()
+    }
+    ring(r, 0, 5)
+    ring(r * .66, chart.variation, 10)
+    const t = (chart.variation - 90) * PI / 180
+    g.beginPath()
+    g.moveTo(cx - r * .5 * cos(t), cy - r * .5 * sin(t)); g.lineTo(cx + r * .66 * cos(t), cy + r * .66 * sin(t))
+    g.moveTo(cx - 5, cy); g.lineTo(cx + 5, cy)
+    g.stroke()
+    g.beginPath(); g.moveTo(cx, cy - r - 11); g.lineTo(cx - 4.5, cy - r - 1); g.lineTo(cx + 4.5, cy - r - 1); g.fill()
+    g.font = `italic 11px ${SERIF}`; g.textAlign = 'center'
+    g.fillText(chart.variation ? `Var ${abs(chart.variation)}°${chart.variation < 0 ? 'W' : 'E'}` : 'No variation', cx, cy + r * .3)
+  }
+
+  // The border is the scale: a minute of latitude is a nautical mile
+  {
+    const edge = 15, mile = R / chart.miles
+    g.fillStyle = '#fdfcf6'
+    g.fillRect(0, 0, w, edge); g.fillRect(0, h - edge, w, edge); g.fillRect(0, 0, edge, h); g.fillRect(w - edge, 0, edge, h)
+    g.strokeStyle = INK; g.lineWidth = 1
+    g.strokeRect(5.5, 5.5, w - 11, h - 11)
+    g.strokeRect(edge, edge, w - edge * 2, h - edge * 2)
+    g.beginPath()
+    const ladder = (upright, middle, minute, centre, length, letters) => {
+      const every = [.1, .2, .5, 1, 2, 5, 10, 30].find(n => n * minute >= 7) ?? 60
+      const span = (upright ? length - centre : centre) / minute
+      for (let n = ceil((middle - span) / every); ; n++) {
+        const m = n * every, p = centre + (m - middle) * minute * (upright ? -1 : 1)
+        if (upright ? p < edge : p > length - edge) break
+        if (p < edge || p > length - edge) continue
+        for (const far of [0, upright ? w : h]) upright
+          ? (g.moveTo(abs(far - 5.5), p), g.lineTo(abs(far - edge), p))
+          : (g.moveTo(p, abs(far - 5.5)), g.lineTo(p, abs(far - edge)))
+        const [lx, ly] = upright ? [w - edge - 5, p] : [p, h - edge - 9]
+        if (n % 10 || !clear(upright ? lx - 30 : lx, ly)) continue
+        const minutes = (abs(m) % 60).toFixed(every < 1)
+        const label = `${floor(abs(m) / 60)}°${minutes.padStart(every < 1 ? 4 : 2, 0)}′${letters[+(m < 0)]}`
+        write(label, lx, ly, '', 10.5, INK, upright ? 'right' : 'center')
+      }
+    }
+    ladder(1, chart.north, mile, Y, h, 'NS')
+    ladder(0, chart.east, mile * cos(chart.north / 60 * PI / 180), X, w, 'EW')
+    g.strokeStyle = INK; g.lineWidth = .8
+    g.stroke()
+  }
+}
+
+// ---- The title block ------------------------------------------------------
+
+const COAST = ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north', 'north-east']
+const times = ['', 'once', 'twice', 'three times']
+
+const show = () => {
+  chart = survey(chosen())
+  const { name, date, lamp } = chart
+  document.title = `${name}, erik-dev`
+  $('h1').textContent = name
+  $('#when').textContent = 'Surveyed ' + date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+  $('#next').disabled = date >= today()
+  $('#lead').textContent = 'Point at the chart to take a sounding.'
+  const shore = COAST[round(lamp[1] / (PI / 4)) % 8]
+  const facts = `${chart.peak} is the highest point, at ${chart.top} m. The light on the ${shore} shore flashes ${times[chart.flashes]} every ${chart.period} seconds.`
+  $('#notes').textContent = 'Depths in fathoms, heights in metres. ' + facts
+  draw()
+  canvas.ariaLabel = `A nautical chart of ${name}, an imaginary island about ${round(chart.miles * 1.6)} nautical miles across, with a harbour called ${chart.port}. ${facts}`
+
+  // Flash the light in the rhythm printed beside it
+  flashing?.cancel()
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const frames = [], unit = 1 / chart.period
+    for (let n = 0; n < chart.flashes; n++) frames.push(
+      { opacity: 0, offset: n * 2 * unit }, { opacity: 1, offset: (n * 2 + .15) * unit },
+      { opacity: 1, offset: (n * 2 + .6) * unit }, { opacity: 0, offset: (n * 2 + 1) * unit })
+    flashing = light.animate([...frames, { opacity: 0, offset: 1 }], { duration: chart.period * 1000, iterations: Infinity })
+  }
+}
+
+// A sounding wherever the pointer is
+canvas.onpointermove = canvas.onpointerdown = e => {
+  const z = chart.height((e.x - X) / R, (e.y - Y) / R)
+  const fathoms = round(-z * FATHOMS), metres = round(z * METRES)
+  $('#lead').textContent = z > 0 ? `${metres} m above the sea` : fathoms < 1 ? 'Dries at low water' : `${fathoms} fathom${fathoms > 1 ? 's' : ''} deep`
+}
+
+$('#prev').onclick = () => go(-1)
+$('#next').onclick = () => go(1)
+onkeydown = e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return
+  if (e.key == 'ArrowLeft') go(-1)
+  if (e.key == 'ArrowRight') go(1)
+}
+onhashchange = show
+let pending
+onresize = () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(draw) }
+show()
+</script>
