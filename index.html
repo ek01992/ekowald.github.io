@@ -3,62 +3,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>An island a day, erik-dev</title>
-<meta name="description" content="Every day this page surveys a new imaginary island and draws its nautical chart in your browser, from a single file under 14 kB.">
-<meta name="theme-color" content="#fdfcf6" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#0e1820" media="(prefers-color-scheme:dark)">
+<meta name="description" content="Every day this page charts a new imaginary island and inks its map in your browser, in the manner of an old fantasy atlas, from a single file under 14 kB.">
+<meta name="theme-color" content="#d8c79d" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1f1810" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <style>
-/* The colours of a paper nautical chart: white deeps, blue shallows, buff
-   land, black ink, and magenta for anything a navigator must not miss. */
+/* Metamorphous capitals (OFL, see metamorphous-OFL.txt) */
+@font-face { font-family: M; src: url(data:font/woff2;base64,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) }
+/* Vellum, brown ink, red for names */
 :root {
-  --paper: #fdfcf6; --shelf: #dcedf3; --shallow: #b5d9ea; --drying: #c9d9a6; --land: #f1e0a8;
-  --ink: #22211d; --soft: #4b4a45; --sepia: #9c7a3a; --blue: #5f9fbd; --magenta: #a3217e;
+  --sea: #d8c79d; --shoal: #e1d2a9; --land: #eee0b9; --ink: #3a2a1b; --soft: #6b5840; --red: #9a2b1c;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", P052, Georgia, serif;
   color-scheme: light dark;
 }
-/* After dark, the dimmed palette of a bridge display at night */
+/* By candlelight */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0e1820; --shelf: #132a38; --shallow: #1a3f55; --drying: #36452b; --land: #4b422b;
-    --ink: #dcd7c6; --soft: #a9a697; --sepia: #93794a; --blue: #4c86a3; --magenta: #ec7cc9;
-  }
+  :root { --sea: #1f1810; --shoal: #271f15; --land: #35291b; --ink: #dcc79a; --soft: #a8946c; --red: #e58a63 }
 }
 * { margin: 0; box-sizing: border-box }
-body { height: 100vh; height: 100dvh; overflow: hidden; background: var(--paper); color: var(--ink); font: 1rem/1.5 var(--serif) }
+body { height: 100vh; height: 100dvh; overflow: hidden; background: var(--sea); color: var(--ink); font: 1rem/1.5 var(--serif) }
 canvas { position: fixed; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none }
 
-/* The title block */
-main { position: fixed; left: 2.4rem; top: 2.4rem; width: 21rem; padding: 1.1rem 1.3rem 1.2rem; background: var(--paper) }
-h1 { font: 400 2.5rem/1.05 var(--serif); letter-spacing: .01em; text-wrap: balance }
+main {
+  position: fixed; left: 2.6rem; top: 2.6rem; width: 21rem; padding: 1.1rem 1.3rem 1.2rem;
+  background: var(--land); border: 1px solid; outline: 1px solid; outline-offset: 3px;
+}
+h1 { font: 400 1.9rem/1.15 M, var(--serif); letter-spacing: .04em; text-transform: uppercase; text-wrap: balance }
 #when { margin-top: .5rem; font-size: 1.125rem; font-style: italic }
 #notes { margin-top: .75rem; font-size: .9375rem }
-#lead { margin-top: .75rem; min-height: 1.5em; color: var(--magenta); font-style: italic }
+#lead { margin-top: .75rem; min-height: 1.5em; color: var(--red); font-style: italic }
 nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .9rem }
 button, input {
   padding: .4em .9em; border: 1px solid var(--ink); border-radius: 0; background: none; color: inherit;
   font: inherit; font-size: .9375rem; cursor: pointer;
 }
 input { padding-inline: .5em }
-button:hover:enabled { background: var(--ink); color: var(--paper) }
+button:hover:enabled { background: var(--ink); color: var(--land) }
 button:disabled { opacity: .4; cursor: default }
 small { display: block; margin-top: 1rem; font-size: .8125rem; line-height: 1.45 }
-a { color: var(--magenta) }
-:focus-visible { outline: 2px solid var(--magenta); outline-offset: 3px }
+a { color: var(--red) }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px }
 
-/* The lighthouse: lit only for as long as its real rhythm says */
-#light {
-  position: fixed; width: 44px; height: 44px; margin: -22px; border-radius: 50%; opacity: 0; pointer-events: none;
-  background: radial-gradient(#fff 8%, #ffd84d 22%, #ffd84d55 45%, #ffd84d00 70%);
+#fire {
+  position: fixed; width: 40px; height: 40px; margin: -20px; border-radius: 50%; opacity: .85; pointer-events: none;
+  background: radial-gradient(#fff3c4 6%, #ffb02e 20%, #ff7a1a55 42%, #ff7a1a00 70%);
 }
-/* A course pencilled across the chart */
-#course { position: fixed; border-top: 2px dashed var(--magenta); transform-origin: 0 0; pointer-events: none }
+#way { position: fixed; border-top: 2px dashed var(--red); transform-origin: 0 0; pointer-events: none }
 
-/* Phones and upright windows: the title block becomes a footer */
+/* Phones: cartouche at the foot */
 @media (max-width: 47rem), (max-aspect-ratio: 1) {
-  main { inset: auto 1.4rem 1.4rem; width: auto; padding: .8rem 1rem .9rem }
-  h1 { font-size: 1.75rem }
+  main { inset: auto 1.5rem 1.5rem; width: auto; padding: .8rem 1rem .9rem }
+  h1 { font-size: 1.4rem }
   #when { margin-top: .2rem; font-size: 1rem }
   #notes { display: none }
   #lead, nav { margin-top: .5rem }
@@ -67,46 +64,41 @@ a { color: var(--magenta) }
 @media (max-height: 30rem) { small, #notes { display: none } }
 </style>
 
-<canvas role="img" aria-label="A nautical chart of an imaginary island."></canvas>
-<i id="light"></i>
-<i id="course" hidden></i>
+<canvas role="img" aria-label="A hand-drawn map of an imaginary island."></canvas>
+<i id="fire"></i>
+<i id="way" hidden></i>
 <main>
   <h1>An island a day</h1>
-  <p id="when">Surveyed afresh every morning</p>
-  <p id="notes">Depths in fathoms, heights in metres.</p>
-  <p id="lead">Point for a sounding, drag to lay a course.</p>
+  <p id="when">Charted afresh every morning</p>
+  <p id="notes">A new land, with its peaks, woods and waters named.</p>
+  <p id="lead">Point to scout the land, drag to measure a journey.</p>
   <nav aria-label="Other days">
     <button id="prev">Previous day</button>
     <button id="next" disabled>Next day</button>
     <input id="day" type="date" aria-label="Go to a day">
   </nav>
   <small>
-    The island isn't real, and there's a new one every day. Your browser drew this chart from a page of
+    The island isn't real, and there's a new one every day. Your browser inked this map from a page of
     <span id="bytes">under 14,000</span> bytes, small enough to arrive in the first ten network packets.
     Made by Erik Kowald, whose code is <a href="https://github.com/ek01992">on GitHub</a>.
-    <noscript>The chart needs JavaScript to be drawn.</noscript>
+    <noscript>The map needs JavaScript to be drawn.</noscript>
   </small>
 </main>
 
 <script type="module">
 const $ = q => document.querySelector(q)
 const { sin, cos, atan2, floor, ceil, round, min, max, abs, hypot, PI } = Math
-const canvas = $('canvas'), g = canvas.getContext('2d'), light = $('#light'), course = $('#course'), lead = $('#lead')
+const canvas = $('canvas'), g = canvas.getContext('2d'), fire = $('#fire'), way = $('#way'), lead = $('#lead')
 const SERIF = getComputedStyle(document.body).fontFamily
-const dark = matchMedia('(prefers-color-scheme:dark)')
 const HINT = lead.textContent
-
-const METRES = 1200, FATHOMS = 90  // per unit of height, above and below the sea
-const CELL = 3                     // CSS pixels between height samples
+const CELL = 3  // px between height samples
 
 const bytes = performance.getEntriesByType('navigation')[0]?.encodedBodySize
 if (bytes) $('#bytes').textContent = bytes.toLocaleString('en')
 
-// ---- Which day ----------------------------------------------------------
-
 const today = () => { const d = new Date; return new Date(d.getFullYear(), d.getMonth(), d.getDate()) }
 const stamp = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, 0)).join('-')
-// The address can name a day, as #2027-01-02. Tomorrow hasn't been surveyed yet.
+// #2027-01-02 names a day; never a future one
 const chosen = () => {
   const m = /^#(\d{4})-(\d\d)-(\d\d)$/.exec(location.hash), d = m && new Date(m[1], m[2] - 1, m[3])
   return d <= today() && d > 0 ? d : today()
@@ -117,7 +109,7 @@ const go = by => {
   if (d <= today()) location.hash = stamp(d)
 }
 
-// ---- Survey: everything about a day's island follows from its date --------
+// Everything about a day's island follows from its date
 
 const survey = date => {
   let seed = 2166136261
@@ -131,7 +123,7 @@ const survey = date => {
   const among = list => list[floor(random() * list.length)]
   const salt = seed
 
-  // Smooth noise from a lattice of hashed values, then layered at rising detail
+  // Layered value noise
   const lattice = (x, y) => {
     let n = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ salt
     n = Math.imul(n ^ n >>> 13, 1274126177)
@@ -149,17 +141,24 @@ const survey = date => {
     return sum
   }
 
-  // Height at a point, where the island roughly fills the unit circle.
-  // Positive is land. The ground is bent before it's raised, for bays and spits.
+  // Height: land is positive, the island about fills the unit circle
   const height = (x, y) => {
     const bx = x + .35 * layers(x * 1.4 + 5, y * 1.4, 3), by = y + .35 * layers(x * 1.4, y * 1.4 + 7, 3)
     return .42 + 1.1 * layers(bx * 1.7, by * 1.7, 5) - .75 * (x * x + y * y)
   }
-  // Where a walk in from the open sea makes landfall, give or take a little
+  // Where the forests grow
+  const wood = (x, y) => layers(x * 2.6 + 40, y * 2.6 + 60, 3)
+  // The coast on a bearing
   const landfall = (angle, nudge = 0) => {
     let r = 1.8
     while (r > 0 && height(r * cos(angle), r * sin(angle)) <= 0) r -= .004
     return [(r + nudge) * cos(angle), (r + nudge) * sin(angle)]
+  }
+  // Open water on a bearing
+  const offing = (angle, deep) => {
+    let r = .9
+    while (height(r * cos(angle), r * sin(angle)) > deep) r += .02
+    return [(r + .08) * cos(angle), (r + .08) * sin(angle)]
   }
 
   const word = () => {
@@ -173,7 +172,6 @@ const survey = date => {
   const peak = named('Mount #,# Fell,Ben #,# Law,# Pike')
   const port = named('Port #,# Haven,#wick,#mouth,Saint #’s')
 
-  // The summit, to the nearest hundredth of the island
   let summit = [0, 0], crown = 0
   for (let y = -1; y < 1; y += .01) for (let x = -1; x < 1; x += .01) {
     const z = height(x, y)
@@ -182,21 +180,17 @@ const survey = date => {
 
   const bearing = random() * 2 * PI
   const chart = {
-    date, name, peak, port, height, summit, bearing,
-    top: round(crown * METRES),
-    lamp: landfall(bearing, -.012),
+    date, name, peak, port, height, wood, summit, bearing, crown,
+    tower: landfall(bearing, -.012),
     quay: landfall(bearing + PI * (.6 + .8 * random()), -.05),
-    flashes: 1 + floor(random() * 3),
-    period: among([6, 10, 15, 20]),
-    miles: 2 + 5 * random(),                       // nautical miles from the middle to the unit circle
-    north: (24 + 40 * random()) * among([60, -60]), // latitude of the middle, in minutes of arc
-    east: (180 * random()) * among([60, -60]),
-    variation: round(12 * random()) * among([1, -1]),
-    rivers: [], rocks: [], places: [],
+    rivers: [], places: [],
   }
+  random(); random()
+  chart.leagues = 8 + 20 * random()  // per unit
+  // (spent draws: they keep older days' rivers and names in place)
+  for (let n = 6; n--;) random()
 
-  // Rivers: start somewhere high and keep walking downhill until the sea.
-  // One that pools in a hollow is abandoned.
+  // Rivers walk downhill to the sea; one that pools is dropped
   for (let tries = 24; tries-- && chart.rivers.length < 5;) {
     const a = random() * 7, r = random() * .7, path = [r * cos(a), r * sin(a)]
     let [x, y] = path, z = height(x, y)
@@ -210,80 +204,85 @@ const survey = date => {
     }
     if (z <= 0 && path.length > 60) chart.rivers.push(path)
   }
-  // The harbour sits a little way up the first river, if there is one
+  // The harbour sits on the first river
   const upstream = path => path.slice(-18, -16)
   if (chart.rivers[0]) chart.quay = upstream(chart.rivers[0])
   if (chart.rivers[1]) chart.places.push([...upstream(chart.rivers[1]), named('#by,#ton,Kirk #,# Bridge,#thorpe'), 1])
 
-  // A headland, and names for two stretches of water
+  // A headland and two named waters
   chart.places.push([...landfall(bearing + 2 + random(), .03), named('# Point,# Ness,# Head,Cape #')])
-  for (const turn of [1, 4]) {
-    const a = bearing + turn + random()
-    let r = .9
-    while (height(r * cos(a), r * sin(a)) > -.1) r += .02
-    chart.places.push([(r + .08) * cos(a), (r + .08) * sin(a), named('# Sound,# Roads,# Bay,# Firth,# Channel'), 2])
-  }
-  // Rocks that lurk in the shallows
-  for (let tries = 40; tries-- && chart.rocks.length < 7;) {
-    const a = random() * 7, r = .5 + random(), x = r * cos(a), y = r * sin(a), z = height(x, y)
-    if (z < -.015 && z > -.08) chart.rocks.push([x, y])
-  }
+  for (const turn of [1, 4]) chart.places.push([...offing(bearing + turn + random(), -.1), named('# Sound,# Roads,# Bay,# Firth,# Channel'), 2])
+  chart.beacon = named('# Beacon,Beacon of #,# Watchfire,Lantern of #')
+  chart.ship = offing(bearing + 2.6 + random(), -.2)
+  chart.serpent = offing(bearing + 5.2 + random(), -.3)
   return chart
 }
 
-// ---- Drawing ------------------------------------------------------------
+// What a traveller would call the ground
+const terrain = (x, y) => {
+  const z = chart.height(x, y), t = z / chart.crown
+  return z <= 0 ? z > -.03 ? 'Shallows' : 'Open sea'
+    : t > .52 ? 'Mountains' : t > .3 ? 'Hill country' : chart.wood(x, y) > .09 && t > .03 ? 'Woodland' : z < .02 ? 'The shore' : 'Open country'
+}
 
-let chart, X, Y, R, flashing
+let chart, X, Y, R, flicker
 
 const draw = () => {
   const w = innerWidth, h = innerHeight, D = min(2, devicePixelRatio)
-  const { height, top } = chart
+  const { height, wood, crown } = chart
   canvas.width = w * D; canvas.height = h * D
-  course.hidden = true
+  way.hidden = true
 
-  // Colours come from the stylesheet, so day and night stay in one place
+  // Colours come from the stylesheet
   const css = getComputedStyle(document.body)
   const ink = n => css.getPropertyValue('--' + n).trim()
   const rgb = n => [1, 3, 5].map(i => parseInt(ink(n).slice(i, i + 2), 16))
-  const pixel = ([r, g, b], lit = 1) => (0xff000000 | min(255, b * lit) << 16 | min(255, g * lit) << 8 | min(255, r * lit)) >>> 0
-  const INK = ink('ink'), MAGENTA = ink('magenta'), BLUE = ink('blue'), PAPER = ink('paper'), LAND = rgb('land')
-  const [DRYING, SHALLOW, SHELF, DEEP] = ['drying', 'shallow', 'shelf', 'paper'].map(n => pixel(rgb(n)))
+  const INK = ink('ink'), RED = ink('red'), PAPER = ink('land')
+  const [LAND, SHOAL, SEA] = ['land', 'shoal', 'sea'].map(n => { const [r, gr, b] = rgb(n); return 0xff000000 | b << 16 | gr << 8 | r })
+  const LETTERS = 'M,' + SERIF
 
-  // The island takes the space the title block leaves
+  // The island takes the room the cartouche leaves
   const block = $('main').getBoundingClientRect(), aside = block.width < w * .6
   X = aside ? (block.right + w) / 2 : w / 2
   Y = aside ? h / 2 : block.top / 2 + 8
   R = aside ? min(w - block.right, h) * .37 : min(w * .41, block.top * .4)
   const sx = x => X + x * R, sy = y => Y + y * R
+  const ux = x => (x - X) / R, uy = y => (y - Y) / R
 
-  // Sample the heights on a grid, and how squarely each spot faces a north-west sun
-  const cols = ceil(w / CELL) + 2, rows = ceil(h / CELL) + 2, grid = new Float32Array(cols * rows), sun = new Float32Array(cols * rows)
-  for (let j = 0, k = 0; j < rows; j++) for (let i = 0; i < cols; i++, k++)
-    grid[k] = height((i * CELL - X) / R, (j * CELL - Y) / R)
-  for (let k = cols; k < grid.length - cols; k++)
-    sun[k] = max(-1, min(1, (grid[k + 1] - grid[k - 1] + grid[k + cols] - grid[k - cols]) * R / CELL / 7))
+  // Heights, sampled on a grid
+  const cols = ceil(w / CELL) + 2, rows = ceil(h / CELL) + 2, grid = new Float32Array(cols * rows)
+  for (let j = 0, k = 0; j < rows; j++) for (let i = 0; i < cols; i++, k++) grid[k] = height(ux(i * CELL), uy(j * CELL))
 
-  // Tints, a pixel at a time
+  // Washes per pixel, with the grain of the skin
   const image = g.createImageData(canvas.width, canvas.height), out = new Uint32Array(image.data.buffer)
-  const step = 1 / CELL / D
-  const blend = (a, u, v, k) => {
-    const north = a[k] + u * (a[k + 1] - a[k])
-    return north + v * (a[k + cols] + u * (a[k + cols + 1] - a[k + cols]) - north)
-  }
-  for (let y = 0, k = 0; y < canvas.height; y++) {
+  const step = 1 / CELL / D, W = canvas.width, H = canvas.height
+  for (let y = 0, k = 0; y < H; y++) {
     const j = floor(y * step), v = y * step - j
-    for (let x = 0; x < canvas.width; x++, k++) {
-      const i = floor(x * step), u = x * step - i, z = blend(grid, u, v, j * cols + i)
-      out[k] = z > 0 ? pixel(LAND, 1 + .13 * blend(sun, u, v, j * cols + i))
-        : z > -1 / FATHOMS ? DRYING : z > -5 / FATHOMS ? SHALLOW : z > -10 / FATHOMS ? SHELF : DEEP
+    for (let x = 0; x < W; x++, k++) {
+      const i = floor(x * step), u = x * step - i, at = j * cols + i
+      const north = grid[at] + u * (grid[at + 1] - grid[at])
+      const z = north + v * (grid[at + cols] + u * (grid[at + cols + 1] - grid[at + cols]) - north)
+      out[k] = (z > 0 ? LAND : z > -.035 ? SHOAL : SEA) - (Math.imul(k ^ k >>> 13, 2246822519) >>> 30) * 0x10101
     }
   }
   g.putImageData(image, 0, 0)
   g.setTransform(D, 0, 0, D, 0, 0)
+  // Age: stains here and there, and a darkening towards the edges of the sheet
+  const wash = (colour, gradient) => {
+    gradient.addColorStop(0, colour); gradient.addColorStop(.45, colour.slice(0, 7) + '0b'); gradient.addColorStop(1, colour.slice(0, 7) + '00')
+    g.fillStyle = gradient
+    g.fillRect(0, 0, w, h)
+  }
+  for (let n = 40; n--;) {
+    const x = w * abs(sin(n * 12.9)), y = h * abs(sin(n * 78.2))
+    wash(n % 3 ? '#5a3c1416' : PAPER + '30', g.createRadialGradient(x, y, 0, x, y, 70 + 90 * abs(sin(n * 3.7))))
+  }
+  for (const line of [[0, 0, 220, 0], [w, 0, w - 220, 0], [0, 0, 0, 220], [0, h, 0, h - 220]]) wash('#2a190030', g.createLinearGradient(...line))
   g.lineJoin = g.lineCap = 'round'
+  g.strokeStyle = INK
 
-  // Contour lines: in each grid square, join the points where a level crosses its sides
-  const contour = (level, colour, width) => {
+  // Marching squares
+  const contour = (level, width, alpha = 1) => {
     g.beginPath()
     for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
       const k = j * cols + i, a = grid[k] - level, b = grid[k + 1] - level, c = grid[k + cols + 1] - level, d = grid[k + cols] - level
@@ -299,240 +298,240 @@ const draw = () => {
         g.lineTo(cuts[n + 2] * CELL, cuts[n + 3] * CELL)
       }
     }
-    g.strokeStyle = colour; g.lineWidth = width
+    g.lineWidth = width; g.globalAlpha = alpha
     g.stroke()
+    g.globalAlpha = 1
   }
-  for (const fathoms of [5, 10, 20, 50]) contour(-fathoms / FATHOMS, BLUE, .6)
-  const interval = top > 700 ? 100 : 50
-  for (let m = interval; m < top; m += interval) contour(m / METRES, ink('sepia'), m % (interval * 5) ? .5 : 1.1)
+  // Swell lines along the coast
+  contour(-.014, .8, .7)
+  contour(-.035, .7, .45)
+  contour(-.062, .7, .25)
 
-  // Rivers, drawn mouth first so they thin towards the source
-  g.strokeStyle = BLUE
-  for (const path of chart.rivers) for (let n = path.length - 2, width = 1.8; n > 1; n -= 2, width = max(.6, width - .012)) {
+  // Rivers thin towards the source
+  for (const path of chart.rivers) for (let n = path.length - 2, width = 2; n > 1; n -= 2, width = max(.7, width - .012)) {
     g.beginPath()
     g.moveTo(sx(path[n]), sy(path[n + 1])); g.lineTo(sx(path[n - 2]), sy(path[n - 1]))
     g.lineWidth = width
     g.stroke()
   }
-  contour(0, INK, 1.3)
+  contour(0, 1.7)
 
-  // ---- Symbols and lettering. Each claims its patch of chart, so nothing is
-  // written across anything else.
-  const claimed = []
-  const clear = (x, y) => x > 34 && x < w - 34 && y > 28 && y < h - 28 &&
-    (x < block.left - 16 || x > block.right + 16 || y < block.top - 12 || y > block.bottom + 20)
-  // (the right-hand margin is kept for the latitude figures)
-  const free = (x, y, rx, ry) => x + rx < w - 78 && clear(x - rx, y - ry) && clear(x + rx, y + ry) && clear(x - rx, y + ry) && clear(x + rx, y - ry) &&
+  // Everything claims its patch, so nothing overprints
+  const claimed = [], lettering = []
+  const clear = (x, y) => x > 26 && x < w - 26 && y > 24 && y < h - 24 &&
+    (x < block.left - 18 || x > block.right + 18 || y < block.top - 14 || y > block.bottom + 18)
+  const free = (x, y, rx, ry = rx) => clear(x - rx, y - ry) && clear(x + rx, y + ry) && clear(x - rx, y + ry) && clear(x + rx, y - ry) &&
     !claimed.some(([cx, cy, crx, cry]) => abs(x - cx) < rx + crx && abs(y - cy) < ry + cry)
-  const claim = (x, y, rx = 6, ry = rx) => claimed.push([x, y, rx, ry])
+  const claim = (x, y, rx = 7, ry = rx) => claimed.push([x, y, rx, ry])
 
-  const write = (text, x, y, style = '', size = 13, colour = INK, align = 'center') => {
-    g.font = `${style} ${size}px ${SERIF}`
-    g.textAlign = align
-    g.strokeStyle = PAPER + 'cc'; g.lineWidth = 3
+  // A name takes the first free spot around its feature; it is inked last
+  const label = (text, x, y, size, colour, gap, spread = 1, afloat) => {
+    text = text.toUpperCase()
+    size *= max(.8, min(1, R / 260))  // smaller lettering on small maps
+    g.font = `${size}px ${LETTERS}`
+    g.letterSpacing = spread + 'px'
+    const rx = g.measureText(text).width / 2 + 3, ry = size * .65
+    for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [-1, 1], [1, -1], [-1, -1], [0, 2.4], [0, -2.4], [1.6, 0], [-1.6, 0]]) {
+      const cx = x + dx * (rx + gap), cy = y + dy * (ry + gap)
+      // Water names must float
+      if (afloat && [-1, -.5, 0, .5, 1].some(i => [-1, 1].some(j => height(ux(cx + i * rx), uy(cy + j * ry)) > 0))) continue
+      if (free(cx, cy, rx, ry)) return claim(cx, cy, rx, ry), lettering.push([text, cx, cy, size, colour, spread])
+    }
+  }
+  const pen = (width = 1, fill = PAPER) => { g.fillStyle = fill; g.fill(); g.lineWidth = width; g.stroke() }
+  // A stroke through offsets from a spot
+  const path = (x, y, s, ...points) => {
+    g.beginPath()
+    points.forEach((p, i) => i % 2 || g.lineTo(x + p * s, y + points[i + 1] * s))
+  }
+
+  const px = sx(chart.summit[0]), py = sy(chart.summit[1])
+  const qx = sx(chart.quay[0]), qy = sy(chart.quay[1])
+  const tx = sx(chart.tower[0]), ty = sy(chart.tower[1])
+  claim(px, py - 12, 24, 16); claim(qx, qy - 5, 11); claim(tx, ty - 8, 7, 11)
+  for (const [x, y, , kind] of chart.places) if (kind == 1) claim(sx(x), sy(y), 5)
+  fire.style.left = tx + 'px'; fire.style.top = ty - 19 + 'px'
+
+  // Compass star and scale, in the corner with most open water
+  {
+    const r = min(56, w * .1, h * .12)
+    const [cx, cy] = [[w - r - 44, h - r - 64], [w - r - 44, r + 50], [r + 44, r + 50], [r + 44, h - r - 64]]
+      .filter(([x, y]) => free(x, y, r, r + 20))
+      .map(([x, y]) => [x, y, max(...[-1, 0, 1].flatMap(i => [-1, 0, 1].map(j => height(ux(x + i * r), uy(y + j * r)))))])
+      .sort((a, b) => a[2] - b[2])[0] ?? []
+    if (cx) {
+      claim(cx, cy + 8, r + 6, r + 30)
+      g.beginPath(); g.arc(cx, cy, r * .6, 0, 7); g.lineWidth = .8; g.stroke()
+      for (let i = 7; i >= 0; i--) for (const side of [-1, 1]) {
+        const a = i * PI / 4 - PI / 2, b = a + side * PI / 4, reach = i % 2 ? r * .55 : r
+        g.beginPath()
+        g.moveTo(cx, cy); g.lineTo(cx + reach * cos(a), cy + reach * sin(a)); g.lineTo(cx + r * .17 * cos(b), cy + r * .17 * sin(b))
+        g.closePath()
+        pen(.8, side > 0 ? INK : PAPER)
+      }
+      lettering.push(['N', cx, cy - r - 10, 13, RED, 0])
+      const league = R / chart.leagues, span = [1, 2, 5, 10, 20, 50].find(n => n * league > r) ?? 50
+      for (let i = 0; i < 4; i++) {
+        g.beginPath(); g.rect(cx - span * league / 2 + i * span * league / 4, cy + r + 14, span * league / 4, 4)
+        pen(.8, i % 2 ? PAPER : INK)
+      }
+      lettering.push([`${span} leagues`, cx, cy + r + 30, 12, INK, 0, 'italic'])
+    }
+  }
+
+  // Names: land in red, water in ink and spread wide
+  label(chart.peak, px, py - 12, 12, RED, 16)
+  label(chart.port, qx, qy - 5, 12, RED, 10)
+  label(chart.beacon, tx, ty - 8, 10.5, RED, 10)
+  for (const [x, y, text, kind] of chart.places)
+    kind == 2 ? label(text, sx(x), sy(y), 14, INK, 7, 4, 1) : label(text, sx(x), sy(y), 10.5, RED, kind ? 7 : -2)
+
+  // Mountains, hills and woods, drawn from the north down
+  const country = [[py, px, 0, 24]]
+  const scatter = (gap, add) => {
+    for (let j = 0; j * gap < h; j++) for (let i = 0; i * gap < w; i++) {
+      const chance = abs(sin(i * 127.1 + j * 311.7 + gap) * 43758.5) % 1
+      const x = (i + .5 + .7 * (chance - .5)) * gap, y = (j + .5 + .7 * (chance * 7 % 1 - .5)) * gap
+      const z = height(ux(x), uy(y))
+      if (z > .012) add(x, y, z / crown, chance)
+    }
+  }
+  scatter(25, (x, y, t) => t > .5 && free(x, y - 8, 12) && country.push([y, x, 0, 11 + 26 * (t - .5)]))
+  scatter(19, (x, y, t, chance) => t > .27 && t <= .52 && chance < .6 && free(x, y - 2, 6, 4) && country.push([y, x, 1, 5 + 3 * chance]))
+  scatter(11, (x, y, t, chance) => t < .42 && wood(ux(x), uy(y)) > .09 && free(x, y - 4, 4, 5) && country.push([y, x, t > .25 ? 3 : 2, chance]))
+  g.lineWidth = 1
+  for (const [y, x, kind, s] of country.sort((a, b) => a[0] - b[0])) {
+    if (kind == 0) {
+      // Peak, shaded to the east
+      path(x, y, s, -1, 0, -.5, -.68, -.32, -.58, 0, -1.25, .34, -.6, .5, -.68, 1, 0)
+      pen()
+      g.beginPath()
+      for (let i = 0; i < 4; i++) {
+        const f = .08 + i * .22, len = (1 - f) * .55
+        g.moveTo(x + f * s, y - (1.25 - 1.25 * f) * s + 1)
+        g.lineTo(x + (f - len * .45) * s, y - (1.25 - 1.25 * f - len) * s)
+      }
+      g.lineWidth = .7; g.stroke()
+    } else if (kind == 1) {
+      g.beginPath(); g.moveTo(x - s, y); g.quadraticCurveTo(x, y - s * 1.7, x + s, y)
+      pen(.9)
+      g.beginPath(); g.moveTo(x + s * .35, y - s * .5); g.lineTo(x + s * .1, y - 1)
+      g.stroke()
+    } else {
+      // Tree: round low down, pointed higher up
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 3)
+      g.lineWidth = .8; g.stroke()
+      kind == 2 ? (g.beginPath(), g.arc(x, y - 5.5, 2.6 + s, 0, 7)) : path(x, y, 1, -2.8, -2, 0, -9 - s * 2, 2.8, -2, -2.8, -2)
+      pen(.8)
+    }
+  }
+
+  // Harbour town, hamlets, beacon tower
+  path(qx, qy, 1.5, -6, 0, -6, -5, -3, -9, 0, -5, 0, 0, 5, 0, 5, -3, 2.5, -6, 0, -3)
+  pen(1)
+  for (const [x, y, , kind] of chart.places) if (kind == 1) { g.beginPath(); g.arc(sx(x), sy(y), 3, 0, 7); pen(1.2) }
+  path(tx, ty, 1.3, -3, 0, -2, -11, -3.5, -11, -3.5, -13.5, 3.5, -13.5, 3.5, -11, 2, -11, 3, 0)
+  pen(1)
+  // Ship
+  {
+    const [x, y] = [sx(chart.ship[0]), sy(chart.ship[1])]
+    if (free(x, y - 9, 20, 20)) {
+      claim(x, y - 9, 20, 20)
+      g.save(); g.translate(x, y); g.scale(1.5, 1.5); g.translate(-x, -y)
+      g.beginPath(); g.moveTo(x - 11, y - 3); g.quadraticCurveTo(x, y + 6, x + 11, y - 4); g.lineTo(x + 6, y + 1.5); g.closePath()
+      pen(1)
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 19); g.stroke()
+      g.beginPath(); g.moveTo(x, y - 18); g.quadraticCurveTo(x + 12, y - 12, x, y - 3); g.quadraticCurveTo(x + 4, y - 11, x, y - 18)
+      pen(1)
+      g.beginPath(); g.moveTo(x, y - 19); g.lineTo(x - 5, y - 17.5); g.lineTo(x, y - 16)
+      pen(.8, RED)
+      g.restore()
+    }
+  }
+  // Sea serpent
+  {
+    const [x, y] = [sx(chart.serpent[0]), sy(chart.serpent[1])]
+    if (free(x, y - 4, 24, 12)) {
+      claim(x, y - 4, 24, 12)
+      g.lineWidth = 2.2
+      g.beginPath(); g.moveTo(x - 12, y); g.bezierCurveTo(x - 12, y - 16, x - 24, y - 16, x - 23, y - 8); g.stroke()
+      for (const [i, r] of [[0, 6], [11, 4.5], [20, 3]]) { g.beginPath(); g.arc(x + i, y, r, PI, 0); g.stroke() }
+      g.lineWidth = .8
+      g.beginPath(); g.moveTo(x - 28, y + 2); g.lineTo(x + 26, y + 2); g.stroke()
+    }
+  }
+
+  // Ripples
+  g.lineWidth = .8; g.globalAlpha = .5
+  for (let y = 40; y < h; y += 52) for (let x = 40 + y % 104 / 3; x < w; x += 74) {
+    const jx = x + 20 * sin(y * 7 + x), jy = y + 18 * cos(x * 5 + y)
+    if (height(ux(jx), uy(jy)) > -.1 || !free(jx, jy, 12, 6)) continue
+    g.beginPath()
+    g.moveTo(jx - 9, jy); g.quadraticCurveTo(jx - 4.5, jy - 4, jx, jy); g.quadraticCurveTo(jx + 4.5, jy - 4, jx + 9, jy)
+    g.stroke()
+  }
+  g.globalAlpha = 1
+
+  // Border
+  g.lineWidth = 2; g.strokeRect(8, 8, w - 16, h - 16)
+  g.lineWidth = .8; g.strokeRect(13.5, 13.5, w - 27, h - 27)
+
+  // Lettering, on a wash of vellum
+  g.textAlign = 'center'; g.textBaseline = 'middle'
+  for (const [text, x, y, size, colour, spread, style] of lettering) {
+    g.font = style ? `${style} ${size}px ${SERIF}` : `${size}px ${LETTERS}`
+    g.letterSpacing = spread + 'px'
+    g.strokeStyle = PAPER + 'b0'; g.lineWidth = 3
     g.strokeText(text, x, y)
     g.fillStyle = colour
     g.fillText(text, x, y)
   }
-  // Letter a feature in the first free spot around it: below, above, beside, then further out
-  const label = (text, x, y, style, size = 13, colour, gap = 7, afloat) => {
-    g.font = `${style} ${size}px ${SERIF}`
-    const rx = g.measureText(text).width / 2 + 3, ry = size * .6
-    for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [-1, 1], [1, -1], [-1, -1], [0, 2.4], [0, -2.4], [1.6, 0], [-1.6, 0]]) {
-      const cx = x + dx * (rx + gap), cy = y + dy * (ry + gap)
-      // Water names must float: both ends and the middle over the sea
-      if (afloat && [-1, -.5, 0, .5, 1].some(i => height((cx + i * rx - X) / R, (cy - Y) / R) > 0)) continue
-      if (free(cx, cy, rx, ry)) return claim(cx, cy, rx, ry), write(text, cx, cy, style, size, colour)
-    }
-  }
-  const dot = (x, y, r, colour = INK) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = colour; g.fill() }
-  const ring = (x, y) => {
-    g.beginPath(); g.arc(x, y, 3.2, 0, 7)
-    g.fillStyle = PAPER; g.fill()
-    g.strokeStyle = INK; g.lineWidth = 1.3; g.stroke()
-    claim(x, y)
-  }
-  g.textBaseline = 'middle'
-
-  // Compass rose, in whichever corner has the most open water. True north
-  // outside, magnetic north within.
-  {
-    const r = min(78, w * .12, h * .15)
-    const [cx, cy] = [[w - r - 40, h - r - 44], [w - r - 40, r + 38], [r + 40, r + 38], [r + 40, h - r - 44]]
-      .filter(([x, y]) => free(x, y, r, r))
-      .map(([x, y]) => [x, y, max(...[-1, 0, 1].flatMap(i => [-1, 0, 1].map(j => height((x + i * r - X) / R, (y + j * r - Y) / R))))])
-      .sort((a, b) => a[2] - b[2])[0] ?? []
-    if (cx) {
-      claim(cx, cy, r + 4, r + 12)
-      g.strokeStyle = g.fillStyle = MAGENTA; g.lineWidth = .8
-      const circle = (radius, turn, every) => {
-        g.beginPath()
-        g.arc(cx, cy, radius, 0, 7)
-        for (let deg = 0; deg < 360; deg += every) {
-          const t = (deg + turn - 90) * PI / 180, len = deg % 90 ? deg % 30 ? 4 : 8 : 12
-          g.moveTo(cx + radius * cos(t), cy + radius * sin(t))
-          g.lineTo(cx + (radius - len) * cos(t), cy + (radius - len) * sin(t))
-        }
-        g.stroke()
-      }
-      circle(r, 0, 5)
-      circle(r * .66, chart.variation, 10)
-      const t = (chart.variation - 90) * PI / 180
-      g.beginPath()
-      g.moveTo(cx - r * .5 * cos(t), cy - r * .5 * sin(t)); g.lineTo(cx + r * .66 * cos(t), cy + r * .66 * sin(t))
-      g.moveTo(cx - 5, cy); g.lineTo(cx + 5, cy)
-      g.stroke()
-      g.beginPath(); g.moveTo(cx, cy - r - 11); g.lineTo(cx - 4.5, cy - r - 1); g.lineTo(cx + 4.5, cy - r - 1); g.fill()
-      g.font = `italic 11px ${SERIF}`; g.textAlign = 'center'
-      g.fillText(chart.variation ? `Var ${abs(chart.variation)}°${chart.variation < 0 ? 'W' : 'E'}` : 'No variation', cx, cy + r * .3)
-    }
-  }
-
-  // Summit, harbour and light: symbols first, so every name knows to keep off them
-  const px = sx(chart.summit[0]), py = sy(chart.summit[1])
-  dot(px, py, 2)
-  write(top, px + 6, py, '', 12, INK, 'left')
-  claim(px + 14, py, 20, 7)
-
-  const qx = sx(chart.quay[0]), qy = sy(chart.quay[1])
-  ring(qx, qy)
-  for (const [x, y, , kind] of chart.places) if (kind == 1) ring(sx(x), sy(y))
-
-  const lx = sx(chart.lamp[0]), ly = sy(chart.lamp[1])
-  g.save()
-  g.translate(lx, ly); g.rotate(chart.bearing + .5)  // the flare leans seaward
-  g.beginPath(); g.moveTo(3, 0); g.quadraticCurveTo(14, -7, 24, 0); g.quadraticCurveTo(14, 7, 3, 0)
-  g.fillStyle = MAGENTA; g.fill()
-  g.restore()
-  dot(lx, ly, 2.4)
-  claim(lx + 10 * cos(chart.bearing + .5), ly + 10 * sin(chart.bearing + .5), 14)
-  light.style.left = lx + 'px'; light.style.top = ly + 'px'
-
-  // Rocks awash, and the wreck one of them made
-  g.strokeStyle = INK; g.lineWidth = 1
-  chart.rocks.forEach(([x, y], n) => {
-    x = sx(x); y = sy(y)
-    if (!free(x, y, 7, 7)) return
-    claim(x, y, 7)
-    g.beginPath()
-    if (n) g.moveTo(x - 4, y), g.lineTo(x + 4, y), g.moveTo(x, y - 4), g.lineTo(x, y + 4)
-    else for (const i of [-4, 0, 4]) g.moveTo(x - 7, y), g.lineTo(x + 7, y), g.moveTo(x + i, y - 3.5), g.lineTo(x + i, y + 3.5)
-    g.stroke()
-  })
-
-  label(chart.peak, px, py)
-  label(chart.port, qx, qy)
-  label(`Fl${chart.flashes > 1 ? `(${chart.flashes})` : ''} ${chart.period}s`, lx + 26 * cos(chart.bearing), ly + 26 * sin(chart.bearing), 'italic', 12, MAGENTA, 2)
-  // Land names stand upright; water names slope and spread out
-  for (const [x, y, text, kind] of chart.places) {
-    g.letterSpacing = kind == 2 ? '2px' : '0px'
-    label(text, sx(x), sy(y), kind == 2 ? 'italic' : '', kind == 2 ? 15 : 12.5, INK, kind ? 7 : -2, kind == 2)
-  }
   g.letterSpacing = '0px'
-
-  // Soundings: depths scattered over the water, as a survey ship would log
-  // them, and now and then what the lead brought up: sand, mud, rock, shells
-  for (let y = 40; y < h; y += 58) for (let x = 40 + y % 116 / 4; x < w; x += 66) {
-    const jx = x + 18 * sin(y * 7 + x), jy = y + 18 * cos(x * 5 + y)
-    const depth = round(-height((jx - X) / R, (jy - Y) / R) * FATHOMS)
-    if (depth < 2 || !free(jx, jy, 12, 8)) continue
-    write(depth, jx, jy, 'italic', 11.5, ink('soft'))
-    if ((x + y) % 5 < 1 && depth < 60 && free(jx, jy + 12, 8, 14)) write(['S', 'M', 'R', 'Sh'][(x ^ y) & 3], jx + 2, jy + 12, '', 9.5, ink('soft'))
-  }
-
-  // The border is the scale: a minute of latitude is a nautical mile
-  {
-    const edge = 15, mile = R / chart.miles
-    g.fillStyle = PAPER
-    g.fillRect(0, 0, w, edge); g.fillRect(0, h - edge, w, edge); g.fillRect(0, 0, edge, h); g.fillRect(w - edge, 0, edge, h)
-    g.strokeStyle = INK; g.lineWidth = 1
-    g.strokeRect(5.5, 5.5, w - 11, h - 11)
-    g.strokeRect(edge, edge, w - edge * 2, h - edge * 2)
-    const lines = new Path2D
-    g.beginPath()
-    const ladder = (upright, middle, minute, centre, length, letters) => {
-      const every = [.1, .2, .5, 1, 2, 5, 10, 30].find(n => n * minute >= 7) ?? 60
-      const span = (upright ? length - centre : centre) / minute
-      for (let n = ceil((middle - span) / every); ; n++) {
-        const m = n * every, p = centre + (m - middle) * minute * (upright ? -1 : 1)
-        if (upright ? p < edge : p > length - edge) break
-        if (p < edge || p > length - edge) continue
-        for (const far of [0, upright ? w : h]) upright
-          ? (g.moveTo(abs(far - 5.5), p), g.lineTo(abs(far - edge), p))
-          : (g.moveTo(p, abs(far - 5.5)), g.lineTo(p, abs(far - edge)))
-        if (n % 10) continue
-        // Every tenth rung runs right across the chart and is numbered
-        upright ? (lines.moveTo(edge, p), lines.lineTo(w - edge, p)) : (lines.moveTo(p, edge), lines.lineTo(p, h - edge))
-        const [tx, ty] = upright ? [w - edge - 5, p - 7] : [p + 4, h - edge - 9]
-        if (!clear(upright ? tx - 30 : tx + 30, ty)) continue
-        const minutes = (abs(m) % 60).toFixed(every < 1)
-        const text = `${floor(abs(m) / 60)}°${minutes.padStart(every < 1 ? 4 : 2, 0)}′${letters[+(m < 0)]}`
-        write(text, tx, ty, '', 10.5, INK, upright ? 'right' : 'left')
-      }
-    }
-    ladder(1, chart.north, mile, Y, h, 'NS')
-    ladder(0, chart.east, mile * cos(chart.north / 60 * PI / 180), X, w, 'EW')
-    g.strokeStyle = INK; g.lineWidth = .8
-    g.stroke()
-    g.globalAlpha = .22; g.lineWidth = .6
-    g.stroke(lines)
-    g.globalAlpha = 1
-  }
 }
 
-// ---- The title block ------------------------------------------------------
-
-const COAST = ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north', 'north-east']
-const times = ['', 'once', 'twice', 'three times']
+const WINDS = ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north', 'north-east']
+const wind = angle => WINDS[(round(angle / (PI / 4)) % 8 + 8) % 8]
 
 const show = () => {
   chart = survey(chosen())
   const { name, date } = chart
   document.title = `${name}, erik-dev`
   $('h1').textContent = name
-  $('#when').textContent = 'Surveyed ' + date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+  $('#when').textContent = 'Charted on ' + date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
   $('#next').disabled = date >= today()
   $('#day').value = stamp(date)
   $('#day').max = stamp(today())
   lead.textContent = HINT
-  const shore = COAST[round(chart.bearing / (PI / 4)) % 8]
-  const facts = `${chart.peak} is the highest point, at ${chart.top} m. The light on the ${shore} shore flashes ${times[chart.flashes]} every ${chart.period} seconds.`
-  $('#notes').textContent = 'Depths in fathoms, heights in metres. ' + facts
+  const facts = `${chart.peak} is its highest peak. ${chart.rivers[0] ? 'A river runs down to' : 'Ships put in at'} ${chart.port}, and the ${chart.beacon} burns on the ${wind(chart.bearing)} shore.`
+  $('#notes').textContent = `Some ${round(chart.leagues * 1.6)} leagues from shore to shore. ${facts}`
   draw()
-  canvas.setAttribute('aria-label', `A nautical chart of ${name}, an imaginary island about ${round(chart.miles * 1.6)} nautical miles across, with a harbour called ${chart.port}. ${facts}`)
-
-  // Flash the light in the rhythm printed beside it
-  flashing?.cancel()
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    const frames = [], unit = 1 / chart.period
-    for (let n = 0; n < chart.flashes; n++) frames.push(
-      { opacity: 0, offset: n * 2 * unit }, { opacity: 1, offset: (n * 2 + .15) * unit },
-      { opacity: 1, offset: (n * 2 + .6) * unit }, { opacity: 0, offset: (n * 2 + 1) * unit })
-    flashing = light.animate([...frames, { opacity: 0, offset: 1 }], { duration: chart.period * 1000, iterations: Infinity })
-  }
+  canvas.setAttribute('aria-label', `A hand-drawn map of ${name}, an imaginary island some ${round(chart.leagues * 1.6)} leagues across, with mountains, woods and rivers. ${facts}`)
 }
 
-// A sounding wherever the pointer is. Drag, and it lays off a course instead:
-// how far, and on what bearing from true north.
+// The beacon flickers
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
+  fire.animate([.8, 1, .6, .95, .7, 1, .75, .9, .8].map(opacity => ({ opacity, scale: .8 + opacity / 4 })), { duration: 1900, iterations: Infinity })
+
+// Point to scout, drag to measure
 let from
 canvas.onpointerdown = e => {
   canvas.setPointerCapture(e.pointerId)
   from = e
-  course.hidden = true
+  way.hidden = true
 }
 canvas.onpointerup = canvas.onpointercancel = () => from = 0
 canvas.onpointermove = e => {
-  const dx = e.x - from?.x, dy = e.y - from?.y, far = hypot(dx, dy)
+  if (!chart) return
+  const league = R / chart.leagues, dx = e.x - from?.x, dy = e.y - from?.y, far = hypot(dx, dy)
+  const leagues = n => `${round(n / league) || 'Under 1'} league${round(n / league) > 1 ? 's' : ''}`
   if (far > 4) {
-    course.hidden = false
-    course.style.cssText = `left:${from.x}px;top:${from.y}px;width:${far}px;rotate:${atan2(dy, dx)}rad`
-    const bearing = round(atan2(dx, -dy) * 180 / PI + 360) % 360
-    return lead.textContent = `${(far / R * chart.miles).toFixed(1)} nautical miles, bearing ${String(bearing).padStart(3, 0)}°`
+    way.hidden = false
+    way.style.cssText = `left:${from.x}px;top:${from.y}px;width:${far}px;rotate:${atan2(dy, dx)}rad`
+    return lead.textContent = `${leagues(far)} to the ${wind(atan2(dy, dx))}`
   }
-  if (!course.hidden) return
-  const z = chart.height((e.x - X) / R, (e.y - Y) / R)
-  const fathoms = round(-z * FATHOMS), metres = round(z * METRES)
-  lead.textContent = z > 0 ? `${metres} m above the sea` : fathoms < 1 ? 'Dries at low water' : `${fathoms} fathom${fathoms > 1 ? 's' : ''} deep`
+  if (!way.hidden) return
+  const x = (e.x - X) / R, y = (e.y - Y) / R
+  lead.textContent = `${terrain(x, y)}, ${leagues(hypot(x - chart.quay[0], y - chart.quay[1]) * R).toLowerCase()} from ${chart.port}`
 }
 
 $('#prev').onclick = () => go(-1)
@@ -545,6 +544,8 @@ onkeydown = e => {
 }
 onhashchange = show
 let pending
-dark.onchange = onresize = () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(draw) }
+matchMedia('(prefers-color-scheme:dark)').onchange = onresize = () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(draw) }
+// Wait briefly for the lettering
+await Promise.race([document.fonts.load('12px M'), new Promise(done => setTimeout(done, 400))]).catch(() => {})
 show()
 </script>
